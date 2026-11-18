@@ -1,4 +1,4 @@
-﻿"use strict";
+"use strict";
 
 /* ============================================================
    CENTRAL PROJECT CONFIGURATION — edit only here later
@@ -96,8 +96,8 @@ const JOURNEY = [
   {
     title: "Taking Leadership",
     role: "Team Lead Intern • SHE Software Solutions",
-    body: "Leading Full-Stack and Data Analytics teams across 3 company projects.",
-    list: ["Task allocation", "Project planning", "Progress tracking", "Team coordination", "Execution"],
+    body: "Leading Full-Stack and Data Analytics teams across 3 company projects: task allocation, sprint planning, progress tracking, and execution delivery.",
+    list: ["Task allocation & planning", "Full-Stack + Data Analytics teams", "Cross-team coordination", "Execution across 3 projects"],
     meta: "June 2026 – Present"
   },
   {
@@ -117,10 +117,10 @@ const JOURNEY = [
   },
   {
     title: "What's Next",
-    role: "Full-Stack • AI • Web3 • Product Engineering",
-    body: "Deepening product engineering, AI systems, and Web3 — with continuous learning and team leadership.",
-    list: ["Full-Stack", "AI", "Web3", "Continuous learning"],
-    meta: "Next"
+    role: "Full-Stack · Software Dev · Data Analyst · Data Scientist · Financial Analysis · PM",
+    body: "Expanding across core technical domains and early-career opportunities — applying hands-on engineering, product execution, and leadership to real-world challenges.",
+    list: ["Full-Stack Development", "Software Development", "Data Analyst & Data Scientist", "Financial Analysis", "Product Management"],
+    meta: "Open to Opportunities"
   }
 ];
 
@@ -211,14 +211,16 @@ function initNav() {
   toggle.addEventListener("click", () => {
     const open = menu.classList.toggle("open");
     toggle.setAttribute("aria-expanded", String(open));
+    toggle.setAttribute("aria-label", open ? "Close menu" : "Open menu");
     toggle.querySelector("i").className = open ? "bx bx-x" : "bx bx-menu";
   });
   links.forEach((a) => a.addEventListener("click", () => {
     menu.classList.remove("open");
     toggle.setAttribute("aria-expanded", "false");
+    toggle.setAttribute("aria-label", "Open menu");
     toggle.querySelector("i").className = "bx bx-menu";
   }));
-  const sections = ["home", "about", "experience", "projects", "skills", "journey", "resume", "contact"]
+  const sections = ["home", "about", "interests", "experience", "projects", "skills", "journey", "opportunities", "contact", "resume"]
     .map((id) => document.getElementById(id)).filter(Boolean);
   const onScroll = () => {
     header.classList.toggle("scrolled", window.scrollY > 24);
@@ -535,7 +537,24 @@ function initProjectModals() {
     if (e.target.closest("[data-close-info]")) close();
   });
   document.addEventListener("keydown", (e) => {
-    if (e.key === "Escape" && modal.classList.contains("open")) close();
+    if (e.key === "Escape" && modal.classList.contains("open")) { close(); return; }
+    if (e.key === "Tab" && modal.classList.contains("open")) {
+      const focusable = modal.querySelectorAll('button:not([disabled]), [href], input, select, textarea, [tabindex]:not([tabindex="-1"])');
+      if (!focusable.length) return;
+      const first = focusable[0];
+      const last = focusable[focusable.length - 1];
+      if (e.shiftKey) {
+        if (document.activeElement === first || !modal.contains(document.activeElement)) {
+          e.preventDefault();
+          last.focus();
+        }
+      } else {
+        if (document.activeElement === last || !modal.contains(document.activeElement)) {
+          e.preventDefault();
+          first.focus();
+        }
+      }
+    }
   });
 
   const esc = (s) => String(s).replace(/[&<>"]/g, (c) => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;" }[c]));
@@ -654,15 +673,15 @@ function initContact() {
     const email = String(data.get("email") || "").trim();
     const message = String(data.get("message") || "").trim();
     if (name.length < 2 || !/^[^@\s]+@[^@\s]+\.[^@\s]+$/.test(email) || message.length < 12) {
-      status.style.color = "#dc2626";
+      status.className = "form-status is-error";
       status.textContent = "Please add your name, a valid email, and a message (12+ characters).";
       return;
     }
     const subject = encodeURIComponent(`Portfolio inquiry from ${name}`);
     const body = encodeURIComponent(`Hi Mohan,\n\n${message}\n\nFrom: ${name}\n${email}`);
     window.location.href = `mailto:mohanprabu1823@gmail.com?subject=${subject}&body=${body}`;
-    status.style.color = "#15803d";
-    status.textContent = "Opening your email app…";
+    status.className = "form-status is-success";
+    status.textContent = "Your email draft is ready. Please review and send it from your email application.";
     form.reset();
   });
 }
