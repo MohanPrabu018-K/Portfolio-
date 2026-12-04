@@ -179,62 +179,385 @@ function initAmbient() {
   })();
 }
 
-/* ---------- Theme (light default, persisted, accessible) ---------- */
-function initTheme() {
-  const btn = $("#themeToggle");
-  if (!btn) return;
-  const icon = $("i", btn);
-  const apply = (theme) => {
-    document.documentElement.dataset.theme = theme;
-    const dark = theme === "dark";
-    btn.setAttribute("aria-pressed", String(dark));
-    btn.setAttribute("aria-label", dark ? "Switch to light theme" : "Switch to dark theme");
-    btn.title = dark ? "Switch to light theme" : "Switch to dark theme";
-    if (icon) icon.className = dark ? "bx bx-sun" : "bx bx-moon";
-  };
-  let saved = null;
-  try { saved = localStorage.getItem("mohanprabu-theme"); } catch { saved = null; }
-  apply(saved === "dark" ? "dark" : "light");
-  btn.addEventListener("click", () => {
-    const next = document.documentElement.dataset.theme === "dark" ? "light" : "dark";
-    try { localStorage.setItem("mohanprabu-theme", next); } catch { /* private mode */ }
-    apply(next);
+/* ---------- Hero Split Text (one-time accessible character entrance) ---------- */
+function initSplitText() {
+  const el = $("#heroTitle[data-split-text]");
+  if (!el) return;
+  const fullText = el.textContent.replace(/\s+/g, " ").trim();
+  if (!fullText) return;
+  el.setAttribute("aria-label", "Mohan Prabu K");
+  if (prefersReducedMotion()) return;
+
+  const lines = el.innerHTML.split(/<br\s*\/?>/i);
+  let charIdx = 0;
+  const htmlLines = lines.map((line) => {
+    const clean = line.trim();
+    const words = clean.split(/\s+/);
+    return words.map((word) => {
+      const chars = [...word].map((ch) => {
+        const delay = charIdx * 26;
+        charIdx += 1;
+        return `<span class="split-mask" aria-hidden="true"><span class="split-char" style="--char-delay:${delay}ms">${ch}</span></span>`;
+      }).join("");
+      return `<span class="split-word" aria-hidden="true">${chars}</span>`;
+    }).join(" ");
+  });
+
+  el.innerHTML = htmlLines.join("<br>");
+  el.classList.add("is-split-ready");
+  requestAnimationFrame(() => {
+    requestAnimationFrame(() => el.classList.add("is-split-in"));
+  });
+  setTimeout(() => el.classList.add("is-split-in"), 900);
+}
+
+/* ---------- Subtle Magnet CTA Buttons (desktop fine-pointer only) ---------- */
+function initMagnet() {
+  const wraps = $$("[data-magnet]");
+  if (!wraps.length || prefersReducedMotion()) return;
+  if (!window.matchMedia("(hover: hover) and (pointer: fine)").matches) return;
+
+  const MAX_SHIFT = 3.5;
+  wraps.forEach((wrap) => {
+    const btn = $(".btn", wrap);
+    if (!btn) return;
+    wrap.addEventListener("pointermove", (e) => {
+      if (e.pointerType && e.pointerType !== "mouse") return;
+      const r = wrap.getBoundingClientRect();
+      if (!r.width || !r.height) return;
+      const nx = Math.max(-1, Math.min(1, ((e.clientX - r.left) / r.width - 0.5) * 2));
+      const ny = Math.max(-1, Math.min(1, ((e.clientY - r.top) / r.height - 0.5) * 2));
+      btn.style.setProperty("--mag-x", `${(nx * MAX_SHIFT).toFixed(2)}px`);
+      btn.style.setProperty("--mag-y", `${(ny * MAX_SHIFT).toFixed(2)}px`);
+    });
+    const reset = () => {
+      btn.style.setProperty("--mag-x", "0px");
+      btn.style.setProperty("--mag-y", "0px");
+    };
+    wrap.addEventListener("pointerleave", reset);
+    btn.addEventListener("blur", reset);
   });
 }
 
-/* ---------- Nav + scroll ---------- */
+/* ---------- Recruiter Snapshot Count Up (one-time IntersectionObserver) ---------- */
+function initCountUp() {
+  const section = $("#snapshot");
+  const counters = $$("[data-count-up]", section || document);
+  if (!section || !counters.length) return;
+  if (prefersReducedMotion() || !("IntersectionObserver" in window)) return;
+
+  let hasRun = false;
+  const animate = () => {
+    if (hasRun) return;
+    hasRun = true;
+    const DURATION = 820;
+    const start = performance.now();
+
+    const step = (now) => {
+      const t = Math.min(1, (now - start) / DURATION);
+      const eased = 1 - Math.pow(1 - t, 3);
+      counters.forEach((el) => {
+        const target = parseFloat(el.dataset.target || "0");
+        const decimals = parseInt(el.dataset.decimals || "0", 10);
+        const val = target * eased;
+        el.textContent = t >= 1 ? target.toFixed(decimals) : val.toFixed(decimals);
+      });
+      if (t < 1) requestAnimationFrame(step);
+    };
+    requestAnimationFrame(step);
+  };
+
+  const io = new IntersectionObserver((entries) => {
+    if (entries.some((e) => e.isIntersecting)) {
+      io.disconnect();
+      animate();
+    }
+  }, { threshold: 0.25 });
+  io.observe(section);
+}
+
+/* ---------- Light-Mode Spotlight Cards (pointer-fine desktop only) ---------- */
+function initSpotlightCards() {
+  const cards = $$(".card--spotlight[data-spotlight]");
+  if (!cards.length || prefersReducedMotion()) return;
+  if (!window.matchMedia("(hover: hover) and (pointer: fine)").matches) return;
+
+  cards.forEach((card) => {
+    card.addEventListener("pointermove", (e) => {
+      if (e.pointerType && e.pointerType !== "mouse") return;
+      const r = card.getBoundingClientRect();
+      card.style.setProperty("--spot-x", `${(e.clientX - r.left).toFixed(1)}px`);
+      card.style.setProperty("--spot-y", `${(e.clientY - r.top).toFixed(1)}px`);
+      card.style.setProperty("--spot-active", "1");
+    });
+    card.addEventListener("pointerleave", () => {
+      card.style.setProperty("--spot-active", "0");
+    });
+  });
+}
+
+/* ---------- How I Ship Interactive Stepper ---------- */
+const SHIP_STAGES = [
+  {
+    badge: "01",
+    title: "01 — Understand",
+    lead: "Problem, users, constraints",
+    detail: "Define operational bottlenecks, user workflows, and realistic scope boundaries upfront — from scattered recruitment spreadsheets in InternFlow to compliance evidence tracking in TaxShield."
+  },
+  {
+    badge: "02",
+    title: "02 — Design",
+    lead: "Simple, clean UX first",
+    detail: "Structure clear information hierarchy, role-gated interfaces, intuitive input flows, and transparent workflow states before introducing backend complexity."
+  },
+  {
+    badge: "03",
+    title: "03 — Develop",
+    lead: "Frontend, APIs, core logic",
+    detail: "Implement clean, modular UI screens, REST API routes, PostgreSQL schemas, and predictive or rule-based logic using React/Next.js, Flutter, FastAPI, Flask, and Python."
+  },
+  {
+    badge: "04",
+    title: "04 — Integrate",
+    lead: "Full-stack + AI + document workflows",
+    detail: "Connect frontend workflows with relational persistence, NextAuth RBAC / JWT auth, OCR extraction pipelines, and explainable ML inference into unified end-to-end systems."
+  },
+  {
+    badge: "05",
+    title: "05 — Test",
+    lead: "Real cases, edge cases",
+    detail: "Validate against authentic input scenarios, invalid uploads, boundary conditions, unit and integration suites (Vitest, pytest), and structured manual review."
+  },
+  {
+    badge: "06",
+    title: "06 — Deliver",
+    lead: "Ship, measure, iterate",
+    detail: "Deploy practical software cleanly with traceable metrics and documentation — from the Employee Barcode Management System in company use at SHE Software Solutions to modular web builds."
+  }
+];
+
+function initShipStepper() {
+  const root = $("#shipStepper");
+  if (!root) return;
+  const tabs = $$('[role="tab"][data-step]', root);
+  const progress = $("#stepperProgress");
+  const panel = $("#shipPanel");
+  const kicker = $("#stepperKicker");
+  const heading = $("#stepperHeading");
+  const lead = $("#stepperLead");
+  const detail = $("#stepperDetail");
+  if (!tabs.length || !panel) return;
+
+  let activeIndex = 0;
+
+  function selectStep(idx, moveFocus = false) {
+    const safeIdx = Math.max(0, Math.min(SHIP_STAGES.length - 1, idx));
+    activeIndex = safeIdx;
+    const stage = SHIP_STAGES[safeIdx];
+
+    tabs.forEach((btn, i) => {
+      const isActive = i === safeIdx;
+      const isComplete = i < safeIdx;
+      btn.classList.toggle("is-active", isActive);
+      btn.classList.toggle("is-complete", isComplete);
+      btn.setAttribute("aria-selected", String(isActive));
+      btn.setAttribute("tabindex", isActive ? "0" : "-1");
+      if (isActive && moveFocus) btn.focus();
+    });
+
+    if (progress) {
+      const pct = SHIP_STAGES.length > 1 ? (safeIdx / (SHIP_STAGES.length - 1)) * 100 : 0;
+      root.style.setProperty("--step-progress", `${pct}%`);
+    }
+
+    const updatePanelText = () => {
+      if (kicker) kicker.textContent = `Stage ${stage.badge} / ${String(SHIP_STAGES.length).padStart(2, "0")}`;
+      if (heading) heading.textContent = stage.title;
+      if (lead) lead.textContent = stage.lead;
+      if (detail) detail.textContent = stage.detail;
+      panel.setAttribute("aria-labelledby", `step-tab-${safeIdx}`);
+    };
+
+    if (prefersReducedMotion()) {
+      updatePanelText();
+      return;
+    }
+
+    panel.classList.add("is-switching");
+    setTimeout(() => {
+      updatePanelText();
+      panel.classList.remove("is-switching");
+    }, 110);
+  }
+
+  tabs.forEach((btn, i) => {
+    btn.addEventListener("click", () => selectStep(i, false));
+    btn.addEventListener("keydown", (e) => {
+      let nextIdx = null;
+      if (e.key === "ArrowRight" || e.key === "ArrowDown") nextIdx = (activeIndex + 1) % tabs.length;
+      else if (e.key === "ArrowLeft" || e.key === "ArrowUp") nextIdx = (activeIndex - 1 + tabs.length) % tabs.length;
+      else if (e.key === "Home") nextIdx = 0;
+      else if (e.key === "End") nextIdx = tabs.length - 1;
+      if (nextIdx !== null) {
+        e.preventDefault();
+        selectStep(nextIdx, true);
+      }
+    });
+  });
+
+  selectStep(0, false);
+}
+
+/* ---------- Nav + Mobile Dock + Unified Scrollspy ---------- */
 function initNav() {
   const header = $("#header");
-  const menu = $("#navMenu");
-  const toggle = $("#navToggle");
   const links = $$(".nav__link");
-  toggle.addEventListener("click", () => {
-    const open = menu.classList.toggle("open");
-    toggle.setAttribute("aria-expanded", String(open));
-    toggle.setAttribute("aria-label", open ? "Close menu" : "Open menu");
-    toggle.querySelector("i").className = open ? "bx bx-x" : "bx bx-menu";
-  });
-  links.forEach((a) => a.addEventListener("click", () => {
-    menu.classList.remove("open");
-    toggle.setAttribute("aria-expanded", "false");
-    toggle.setAttribute("aria-label", "Open menu");
-    toggle.querySelector("i").className = "bx bx-menu";
-  }));
-  const sections = ["home", "about", "interests", "experience", "projects", "skills", "journey", "opportunities", "contact", "resume"]
+  const navSections = ["home", "about", "interests", "experience", "projects", "skills", "journey", "opportunities", "contact", "resume"]
     .map((id) => document.getElementById(id)).filter(Boolean);
-  const onScroll = () => {
-    header.classList.toggle("scrolled", window.scrollY > 24);
-    let current = "home";
-    sections.forEach((s) => { if (window.scrollY >= s.offsetTop - 160) current = s.id; });
-    links.forEach((l) => l.classList.toggle("is-active", l.getAttribute("href") === `#${current}`));
-    const total = document.documentElement.scrollHeight - window.innerHeight;
-    $("#scrollProgress").style.width = total > 0 ? `${(window.scrollY / total) * 100}%` : "0%";
-    $("#backToTop").classList.toggle("show", window.scrollY > 700);
+  const allSections = ["home", "about", "interests", "experience", "realworld", "projects", "inside", "skills", "journey", "building", "ship", "opportunities", "resume", "verify", "contact"]
+    .map((id) => document.getElementById(id)).filter(Boolean);
+
+  const dockLinks = $$(".dock-item[data-dock-link]");
+  const dockMoreBtn = $("#dockMoreBtn");
+  const dockPopoverLinks = $$(".dock-popover__item");
+  const dockMap = {
+    home: "home",
+    about: "about",
+    interests: "about",
+    experience: "experience",
+    projects: "projects",
+    skills: "skills",
+    ship: "skills",
+    journey: "journey",
+    contact: "contact"
   };
+
+  const onScroll = () => {
+    const y = window.scrollY;
+    if (header) header.classList.toggle("scrolled", y > 24);
+
+    let currentNav = "home";
+    navSections.forEach((s) => { if (y >= s.offsetTop - 160) currentNav = s.id; });
+    links.forEach((l) => l.classList.toggle("is-active", l.getAttribute("href") === `#${currentNav}`));
+
+    let currentAll = "home";
+    allSections.forEach((s) => { if (y >= s.offsetTop - 180) currentAll = s.id; });
+    const mappedDock = dockMap[currentAll] || null;
+    dockLinks.forEach((d) => d.classList.toggle("is-active", d.dataset.dockLink === mappedDock));
+    const isMoreSection = !mappedDock || currentAll === "interests";
+    if (dockMoreBtn) dockMoreBtn.classList.toggle("is-active", !mappedDock);
+    dockPopoverLinks.forEach((a) => a.classList.toggle("is-active", isMoreSection && a.getAttribute("href") === `#${currentAll}`));
+
+    const total = document.documentElement.scrollHeight - window.innerHeight;
+    const progressEl = $("#scrollProgress");
+    if (progressEl) progressEl.style.width = total > 0 ? `${(y / total) * 100}%` : "0%";
+    const topBtn = $("#backToTop");
+    if (topBtn) topBtn.classList.toggle("show", y > 700);
+  };
+
   window.addEventListener("scroll", onScroll, { passive: true });
   onScroll();
-  $("#backToTop").addEventListener("click", () =>
-    window.scrollTo({ top: 0, behavior: prefersReducedMotion() ? "auto" : "smooth" }));
+  const topBtn = $("#backToTop");
+  if (topBtn) {
+    topBtn.addEventListener("click", () =>
+      window.scrollTo({ top: 0, behavior: prefersReducedMotion() ? "auto" : "smooth" }));
+  }
+}
+
+/* ---------- Mobile Bottom Dock Navigation ---------- */
+function initMobileDock() {
+  const dock = $("#mobileDock");
+  if (!dock) return;
+  const bar = $(".dock-bar", dock);
+  const moreBtn = $("#dockMoreBtn");
+  const menu = $("#dockMoreMenu");
+  const barItems = bar ? $$(".dock-item", bar) : [];
+  const menuItems = menu ? $$(".dock-popover__item", menu) : [];
+
+  function setMenuOpen(open, restoreFocus = false) {
+    if (!moreBtn || !menu) return;
+    menu.hidden = !open;
+    moreBtn.setAttribute("aria-expanded", String(open));
+    moreBtn.setAttribute("aria-label", open ? "Close more sections" : "More sections");
+    if (!open && restoreFocus) moreBtn.focus();
+  }
+
+  if (moreBtn && menu) {
+    moreBtn.addEventListener("click", (e) => {
+      e.stopPropagation();
+      const willOpen = menu.hidden;
+      setMenuOpen(willOpen, false);
+    });
+
+    menuItems.forEach((item, idx) => {
+      item.addEventListener("click", () => setMenuOpen(false, false));
+      item.addEventListener("keydown", (e) => {
+        if (e.key === "Escape") {
+          e.preventDefault();
+          setMenuOpen(false, true);
+          return;
+        }
+        let next = null;
+        if (e.key === "ArrowDown") next = (idx + 1) % menuItems.length;
+        else if (e.key === "ArrowUp") next = (idx - 1 + menuItems.length) % menuItems.length;
+        else if (e.key === "Home") next = 0;
+        else if (e.key === "End") next = menuItems.length - 1;
+        if (next !== null) {
+          e.preventDefault();
+          menuItems[next].focus();
+        }
+      });
+    });
+
+    document.addEventListener("click", (e) => {
+      if (!menu.hidden && !dock.contains(e.target)) setMenuOpen(false, false);
+    });
+    document.addEventListener("keydown", (e) => {
+      if (e.key === "Escape" && !menu.hidden) {
+        e.preventDefault();
+        setMenuOpen(false, true);
+      }
+    });
+  }
+
+  barItems.forEach((item, idx) => {
+    item.addEventListener("keydown", (e) => {
+      let next = null;
+      if (e.key === "ArrowRight") next = (idx + 1) % barItems.length;
+      else if (e.key === "ArrowLeft") next = (idx - 1 + barItems.length) % barItems.length;
+      if (next !== null) {
+        e.preventDefault();
+        barItems[next].focus();
+      }
+    });
+    if (item !== moreBtn && menu) {
+      item.addEventListener("click", () => {
+        if (!menu.hidden) setMenuOpen(false, false);
+      });
+    }
+  });
+
+  // Optional gentle icon magnification ONLY on fine desktop pointers (disabled on touch devices)
+  if (bar && !prefersReducedMotion() && window.matchMedia("(hover: hover) and (pointer: fine)").matches) {
+    bar.addEventListener("pointermove", (e) => {
+      if (e.pointerType && e.pointerType !== "mouse") return;
+      const target = e.target.closest(".dock-item");
+      const activeIdx = barItems.indexOf(target);
+      barItems.forEach((el, i) => {
+        const icon = el.querySelector("svg");
+        if (!icon) return;
+        const dist = activeIdx === -1 ? 9 : Math.abs(i - activeIdx);
+        const scale = dist === 0 ? 1.16 : dist === 1 ? 1.07 : 1;
+        icon.style.transform = scale === 1 ? "" : `scale(${scale})`;
+      });
+    });
+    bar.addEventListener("pointerleave", () => {
+      barItems.forEach((el) => {
+        const icon = el.querySelector("svg");
+        if (icon) icon.style.transform = "";
+      });
+    });
+  }
 }
 
 /* ---------- Reveal on scroll (IntersectionObserver) ---------- */
@@ -307,32 +630,57 @@ function initBook() {
   const kicker = $("#bookKicker"), title = $("#bookTitle"),
     role = $("#bookRole"), body = $("#bookBody"),
     list = $("#bookList"), meta = $("#bookMeta"),
-    dots = $("#bookDots"), progress = $("#bookProgress");
+    dots = $("#bookDots"), progress = $("#bookProgress"),
+    pageNo = $("#bookPageNo");
+  const tocBtns = $$("#bookToc [data-toc]");
 
   dots.innerHTML = JOURNEY.map((_, i) =>
     `<button type="button" role="tab" aria-label="Go to chapter ${i + 1}" aria-selected="${i === 0}"></button>`).join("");
   const dotBtns = $$("button", dots);
 
+  function renderRole(raw) {
+    const parts = raw.split(" • ");
+    if (parts.length === 2 && !parts[0].includes("InternFlow") && !parts[0].includes("TaxShield")) {
+      role.innerHTML = "";
+      const main = document.createElement("span");
+      main.className = "role-main";
+      main.textContent = parts[0];
+      const org = document.createElement("span");
+      org.className = "role-org";
+      org.textContent = parts[1];
+      role.append(main, org);
+    } else {
+      role.textContent = raw;
+    }
+  }
+
   function render(dir = 1) {
     const c = JOURNEY[index];
     const hereEl = $("#bookHere");
     const bookEl = $("#book");
-    kicker.textContent = `Chapter ${String(index + 1).padStart(2, "0")} / ${String(JOURNEY.length).padStart(2, "0")}`;
+    const chStr = String(index + 1).padStart(2, "0");
+    kicker.textContent = `Chapter ${chStr} / ${String(JOURNEY.length).padStart(2, "0")}`;
     title.textContent = c.title;
-    role.textContent = c.role;
+    renderRole(c.role);
     body.textContent = c.body;
     list.innerHTML = c.list.map((li) => `<li>${li}</li>`).join("");
+    list.hidden = c.list.length === 0;
     meta.textContent = c.meta;
+    if (pageNo) pageNo.textContent = chStr;
     if (hereEl) hereEl.hidden = !c.here;
     if (bookEl) bookEl.classList.toggle("book--current", !!c.here);
     dotBtns.forEach((d, i) => d.setAttribute("aria-selected", String(i === index)));
+    tocBtns.forEach((b, i) => {
+      if (i === index) b.setAttribute("aria-current", "step");
+      else b.removeAttribute("aria-current");
+    });
     progress.style.width = `${((index + 1) / JOURNEY.length) * 100}%`;
     const counter = $("#bookCounter");
-    if (counter) counter.textContent = `${String(index + 1).padStart(2, "0")} / ${String(JOURNEY.length).padStart(2, "0")}`;
+    if (counter) counter.textContent = `${chStr} / ${String(JOURNEY.length).padStart(2, "0")}`;
     if (!prefersReducedMotion()) {
-      page.classList.remove("turning");
+      page.classList.remove("turning", "turning-prev");
       void page.offsetWidth;
-      page.classList.add("turning");
+      page.classList.add(dir < 0 ? "turning-prev" : "turning");
     }
   }
   const next = () => { index = (index + 1) % JOURNEY.length; render(1); };
@@ -343,25 +691,38 @@ function initBook() {
   const nextM = $("#bookNextM"), prevM = $("#bookPrevM");
   if (nextM) nextM.addEventListener("click", next);
   if (prevM) prevM.addEventListener("click", prev);
-  dotBtns.forEach((d, i) => d.addEventListener("click", () => { index = i; render(1); }));
+  dotBtns.forEach((d, i) => d.addEventListener("click", () => {
+    const dir = i >= index ? 1 : -1;
+    index = i;
+    render(dir);
+  }));
+  tocBtns.forEach((b) => b.addEventListener("click", () => {
+    const targetIdx = parseInt(b.dataset.toc || "0", 10);
+    const dir = targetIdx >= index ? 1 : -1;
+    index = targetIdx;
+    render(dir);
+  }));
   document.addEventListener("keydown", (e) => {
-    const r = page.getBoundingClientRect();
+    const spread = $(".book__spread") || page;
+    const r = spread.getBoundingClientRect();
     const inView = r.top < window.innerHeight && r.bottom > 0;
     if (!inView) return;
     if (e.key === "ArrowRight") next();
     if (e.key === "ArrowLeft") prev();
   });
   // swipe
+  const touchSurface = $(".book__spread") || page;
   let sx = null;
-  page.addEventListener("touchstart", (e) => { sx = e.touches[0].clientX; }, { passive: true });
-  page.addEventListener("touchend", (e) => {
+  touchSurface.addEventListener("touchstart", (e) => { sx = e.touches[0].clientX; }, { passive: true });
+  touchSurface.addEventListener("touchend", (e) => {
     if (sx === null) return;
     const dx = e.changedTouches[0].clientX - sx;
     if (Math.abs(dx) > 40) (dx < 0 ? next : prev)();
     sx = null;
   }, { passive: true });
-  // click sides to turn (desktop)
+  // click sides on active page leaf to turn (desktop)
   page.addEventListener("click", (e) => {
+    if (e.target.closest("button, a")) return;
     const r = page.getBoundingClientRect();
     const x = (e.clientX - r.left) / r.width;
     if (x > 0.65) next();
@@ -688,8 +1049,13 @@ function initContact() {
 
 document.addEventListener("DOMContentLoaded", () => {
   initAmbient();
-  initTheme();
+  initSplitText();
+  initMagnet();
+  initCountUp();
+  initSpotlightCards();
+  initShipStepper();
   initNav();
+  initMobileDock();
   initReveal();
   initPhotoParallax();
   initPortraitParallax();

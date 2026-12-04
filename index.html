@@ -6,6 +6,7 @@
   <meta name="description" content="Mohan Prabu K — Software Developer &amp; Product Builder. Open to Internship &amp; Early-Career Opportunities in Full-Stack Development, Software Development, Data Analyst, Data Scientist, Financial Analysis, and Product Management. Team Lead Intern @ SHE Software Solutions.">
   <meta name="keywords" content="Mohan Prabu K, Software Developer, Full-Stack Developer, Software Developer Intern, Full-Stack Developer Intern, Data Analyst Intern, Data Scientist Intern, Data Analytics, Data Science, Machine Learning, Financial Analysis, Product Management, Team Lead Intern">
   <meta name="author" content="Mohan Prabu K">
+  <meta name="color-scheme" content="light">
   <meta name="theme-color" content="#ffffff">
   <meta property="og:title" content="Mohan Prabu K — Software Developer &amp; Product Builder">
   <meta property="og:description" content="Software Developer &amp; Product Builder. Open to Internship &amp; Early-Career Opportunities across Full-Stack Development, Software Development, Data Analyst, Data Scientist, Financial Analysis, and Product Management. Team Lead Intern @ SHE Software Solutions.">
@@ -84,10 +85,6 @@
         <a href="#contact" class="nav__link">Contact</a>
         <a href="#resume" class="nav__link">Resume</a>
       </div>
-      <div class="nav__actions">
-        <button class="icon-btn theme-toggle" id="themeToggle" type="button" aria-label="Switch to dark theme" aria-pressed="false" title="Toggle theme"><i class="bx bx-moon" aria-hidden="true"></i></button>
-        <button class="icon-btn nav__toggle" id="navToggle" aria-label="Open menu" aria-expanded="false" aria-controls="navMenu"><i class="bx bx-menu" aria-hidden="true"></i></button>
-      </div>
     </nav>
   </header>
 
@@ -102,7 +99,7 @@
       <div class="container hero__grid">
         <div class="hero__content">
           <p class="pill pill--live"><span class="pulse-dot" aria-hidden="true"></span> Team Lead Intern @ SHE Software Solutions</p>
-          <h1 id="heroTitle">MOHAN<br>PRABU K</h1>
+          <h1 id="heroTitle" data-split-text>MOHAN<br>PRABU K</h1>
           <p class="hero__role">Software Developer &amp; Product Builder</p>
           <p class="hero__tagline"><strong>I build practical software products and intelligent, data-driven applications, combining software engineering, analytical problem-solving, and product execution.</strong></p>
           <div class="hero__interest-banner">
@@ -115,8 +112,9 @@
           <p class="hero__avail">Open to Internship &amp; Early-Career Roles · Remote / Hybrid · IST (UTC+5:30)</p>
           <p class="hero__proof" id="heroProof"></p>
           <div class="hero__buttons">
-            <a href="#projects" class="btn btn--primary">View My Work <i class="bx bx-right-arrow-alt" aria-hidden="true"></i></a>
-            <a href="assets/resume/Mohan_Prabu_K_Resume.pdf" class="btn btn--secondary" download><i class="bx bx-download" aria-hidden="true"></i> Download Resume</a>
+            <span class="magnet-wrap" data-magnet><a href="#projects" class="btn btn--primary">View My Work <i class="bx bx-right-arrow-alt" aria-hidden="true"></i></a></span>
+            <span class="magnet-wrap" data-magnet><a href="assets/resume/Mohan_Prabu_K_Resume.pdf" class="btn btn--secondary" download><i class="bx bx-download" aria-hidden="true"></i> Download Resume</a></span>
+            <span class="magnet-wrap" data-magnet><a href="#contact" class="btn btn--ghost"><i class="bx bx-envelope" aria-hidden="true"></i> Contact Me</a></span>
           </div>
           <div class="hero__links">
             <a href="https://github.com/MohanPrabu018-K" target="_blank" rel="noreferrer" class="hero-link"><i class="bx bxl-github" aria-hidden="true"></i> GitHub</a>
@@ -151,10 +149,10 @@
     <section class="snapshot" id="snapshot" aria-label="Recruiter snapshot">
       <div class="container snapshot__grid snapshot--3d reveal" data-tilt-group>
         <div class="snapshot__item"><strong>Team Lead Intern</strong><span>SHE Software Solutions</span></div>
-        <div class="snapshot__item"><strong>3 Company Projects</strong><span>Coordinated</span></div>
-        <div class="snapshot__item"><strong>1 System in Company Use</strong><span>Barcode ID Management</span></div>
-        <div class="snapshot__item"><strong>2 Completed Builds</strong><span>+ 2 Active Builds</span></div>
-        <div class="snapshot__item"><strong>8.01 / 10</strong><span>CGPA</span></div>
+        <div class="snapshot__item"><strong><span class="count-num" data-count-up data-target="3" data-decimals="0">3</span> Company Projects</strong><span>Coordinated</span></div>
+        <div class="snapshot__item"><strong><span class="count-num" data-count-up data-target="1" data-decimals="0">1</span> System in Company Use</strong><span>Barcode ID Management</span></div>
+        <div class="snapshot__item"><strong><span class="count-num" data-count-up data-target="2" data-decimals="0">2</span> Completed Builds</strong><span>+ <span class="count-num" data-count-up data-target="2" data-decimals="0">2</span> Active Builds</span></div>
+        <div class="snapshot__item"><strong><span class="count-num" data-count-up data-target="8.01" data-decimals="2">8.01</span> / 10</strong><span>CGPA</span></div>
       </div>
     </section>
 
@@ -203,7 +201,7 @@
         <div class="interests-grid">
 
           <!-- 01 Full-Stack Development -->
-          <article class="card card--interest reveal" data-tilt-3d data-tilt-max="2">
+          <article class="card card--interest card--spotlight reveal" data-spotlight data-tilt-3d data-tilt-max="2">
             <div class="interest__header">
               <span class="interest__num">01</span>
               <span class="interest__badge">End-to-End Systems</span>
@@ -226,7 +224,7 @@
           </article>
 
           <!-- 02 Software Development -->
-          <article class="card card--interest reveal" data-tilt-3d data-tilt-max="2">
+          <article class="card card--interest card--spotlight reveal" data-spotlight data-tilt-3d data-tilt-max="2">
             <div class="interest__header">
               <span class="interest__num">02</span>
               <span class="interest__badge">Applied Engineering</span>
@@ -249,7 +247,7 @@
           </article>
 
           <!-- 03 Data Analytics & Data Science -->
-          <article class="card card--interest reveal" data-tilt-3d data-tilt-max="2">
+          <article class="card card--interest card--spotlight reveal" data-spotlight data-tilt-3d data-tilt-max="2">
             <div class="interest__header">
               <span class="interest__num">03</span>
               <span class="interest__badge">Data Analytics &amp; Data Science</span>
@@ -274,7 +272,7 @@
           </article>
 
           <!-- 04 Financial Analysis -->
-          <article class="card card--interest reveal" data-tilt-3d data-tilt-max="2">
+          <article class="card card--interest card--spotlight reveal" data-spotlight data-tilt-3d data-tilt-max="2">
             <div class="interest__header">
               <span class="interest__num">04</span>
               <span class="interest__badge">Workflows &amp; Compliance</span>
@@ -297,7 +295,7 @@
           </article>
 
           <!-- 05 Product Management -->
-          <article class="card card--interest card--interest-wide reveal" data-tilt-3d data-tilt-max="2">
+          <article class="card card--interest card--interest-wide card--spotlight reveal" data-spotlight data-tilt-3d data-tilt-max="2">
             <div class="interest__header">
               <span class="interest__num">05</span>
               <span class="interest__badge">Product Thinking &amp; Execution</span>
@@ -330,38 +328,54 @@
           <p class="eyebrow eyebrow--numbered"><span class="sec-num">03</span><span class="sec-sep">/</span> Experience</p>
           <h2 class="section-title" id="expTitle">Real roles. Real responsibility.</h2>
         </div>
-        <div class="exp-grid">
-          <article class="card card--featured card--she reveal" data-tilt-3d data-tilt-max="3">
-            <div class="card__top"><span class="status status--current"><span class="pulse-dot" aria-hidden="true"></span> Current</span><span class="card__date">June 2026 – Present</span></div>
-            <p class="eyebrow">Real-World Experience · SHE Software Solutions</p>
-            <h3>Team Lead Intern · Paid Internship</h3>
-            <p class="card__org">SHE Software Solutions</p>
-            <div class="she-stat"><strong>3</strong><span>Company<br>Projects</span></div>
-            <div class="tags tags--teams"><span>Full-Stack Team</span><span>Data Analytics Team</span></div>
-            <ul class="check-list">
-              <li>Leading and coordinating Full-Stack (3 members) and Data Analytics (2 members) teams across 3 company projects</li>
-              <li>Task allocation, project scheduling, and structured milestone planning</li>
-              <li>Progress monitoring, obstacle resolution, and cross-team coordination</li>
-              <li>Coordinating implementation across Full-Stack and Data Analytics execution</li>
-              <li>Execution ownership across deliverables to move company projects forward</li>
-            </ul>
+        <div class="exp-timeline">
+          <article class="card card--featured card--she exp-item exp-item--lead reveal" data-tilt-3d data-tilt-max="2">
+            <div class="exp-item__marker" aria-hidden="true"></div>
+            <div class="card__top">
+              <span class="status status--current"><span class="pulse-dot" aria-hidden="true"></span> Current</span>
+              <span class="card__date">June 2026 – Present</span>
+            </div>
+            <div class="exp-lead__layout">
+              <div class="exp-lead__summary">
+                <p class="eyebrow">Real-World Experience · SHE Software Solutions</p>
+                <h3>Team Lead Intern · Paid Internship</h3>
+                <p class="card__org">SHE Software Solutions</p>
+                <div class="she-stat"><strong>3</strong><span>Company<br>Projects</span></div>
+                <div class="tags tags--teams"><span>Full-Stack Team</span><span>Data Analytics Team</span></div>
+              </div>
+              <div class="exp-lead__details">
+                <h4>Key Responsibilities &amp; Execution</h4>
+                <ul class="check-list">
+                  <li>Leading and coordinating Full-Stack (3 members) and Data Analytics (2 members) teams across 3 company projects</li>
+                  <li>Task allocation, project scheduling, and structured milestone planning</li>
+                  <li>Progress monitoring, obstacle resolution, and cross-team coordination</li>
+                  <li>Coordinating implementation across Full-Stack and Data Analytics execution</li>
+                  <li>Execution ownership across deliverables to move company projects forward</li>
+                </ul>
+              </div>
+            </div>
           </article>
-          <article class="card reveal">
-            <div class="card__top"><span class="status">Internship</span><span class="card__date">Mar 2026 – May 2026</span></div>
-            <h3>Flutter Developer Intern</h3>
-            <p class="card__org">SHE Software Solutions</p>
-            <p><strong>Employee Barcode Management System</strong> — Flutter + Firebase.</p>
-            <p class="note">Currently used by the company for employee and intern ID management.</p>
-          </article>
-          <article class="card reveal">
-            <div class="card__top"><span class="status">Remote</span><span class="card__date">June 2025 – July 2025</span></div>
-            <h3>Blockchain Developer Intern</h3>
-            <p class="card__org">CODTECH IT Solutions</p>
-            <ul class="check-list">
-              <li>Built smart contracts and a Web3 DApp</li>
-              <li>Worked with blockchain fundamentals and decentralized architecture</li>
-            </ul>
-          </article>
+
+          <div class="exp-row">
+            <article class="card exp-item reveal">
+              <div class="exp-item__marker" aria-hidden="true"></div>
+              <div class="card__top"><span class="status">Internship</span><span class="card__date">March 2026 – May 2026</span></div>
+              <h3>Flutter Developer Intern</h3>
+              <p class="card__org">SHE Software Solutions</p>
+              <p><strong>Employee Barcode Management System</strong> — Flutter + Firebase.</p>
+              <p class="note">Currently used by the company for employee and intern ID management.</p>
+            </article>
+            <article class="card exp-item reveal">
+              <div class="exp-item__marker" aria-hidden="true"></div>
+              <div class="card__top"><span class="status">Remote</span><span class="card__date">June 2025 – July 2025</span></div>
+              <h3>Blockchain Developer Intern</h3>
+              <p class="card__org">CODTECH IT Solutions</p>
+              <ul class="check-list">
+                <li>Built smart contracts and a Web3 DApp</li>
+                <li>Worked with blockchain fundamentals and decentralized architecture</li>
+              </ul>
+            </article>
+          </div>
         </div>
       </div>
     </section>
@@ -428,7 +442,7 @@
         </div>
         <div class="projects-grid">
 
-          <article class="card project project--3d project--object reveal" id="project-internflow" data-project-card="internflow" data-tilt-3d data-tilt-max="4">
+          <article class="card project project--3d project--object card--spotlight reveal" id="project-internflow" data-project-card="internflow" data-spotlight data-tilt-3d data-tilt-max="4">
             <p class="status status--done" data-depth="24"><span aria-hidden="true">✓</span> Completed</p>
             <h3 data-depth="6">InternFlow</h3>
             <p class="card__org" data-depth="6">Internship recruitment, from intake to onboarding — with AI-assisted screening and ranking</p>
@@ -475,7 +489,7 @@
             </div>
           </article>
 
-          <article class="card project project--3d project--object reveal" id="project-agrosense" data-project-card="agrosense" data-tilt-3d data-tilt-max="4">
+          <article class="card project project--3d project--object card--spotlight reveal" id="project-agrosense" data-project-card="agrosense" data-spotlight data-tilt-3d data-tilt-max="4">
             <p class="status status--done" data-depth="24"><span aria-hidden="true">✓</span> Completed</p>
             <h3 data-depth="6">AgroSense AI</h3>
             <p class="card__org" data-depth="6">Crop, fertilizer, and disease guidance from soil, climate, and leaf-image inputs</p>
@@ -521,7 +535,7 @@
             </div>
           </article>
 
-          <article class="card project project--3d project--object reveal" id="project-fpp" data-project-card="fpp" data-tilt-3d data-tilt-max="4">
+          <article class="card project project--3d project--object card--spotlight reveal" id="project-fpp" data-project-card="fpp" data-spotlight data-tilt-3d data-tilt-max="4">
             <p class="status status--current" data-depth="24"><span class="pulse-dot pulse-dot--sm" aria-hidden="true"></span> Currently Building</p>
             <h3 data-depth="6">Faculty Patent Verification Portal</h3>
             <p class="card__org" data-depth="6">FPP · Upload-to-verified-review workflow for faculty patents and designs</p>
@@ -567,7 +581,7 @@
             </div>
           </article>
 
-          <article class="card project project--3d project--object reveal" id="project-taxshield" data-project-card="taxshield" data-tilt-3d data-tilt-max="4">
+          <article class="card project project--3d project--object card--spotlight reveal" id="project-taxshield" data-project-card="taxshield" data-spotlight data-tilt-3d data-tilt-max="4">
             <p class="status status--current" data-depth="24"><span class="pulse-dot pulse-dot--sm" aria-hidden="true"></span> Active Build</p>
             <h3 data-depth="6">TaxShield</h3>
             <p class="card__org" data-depth="6">Tax-readiness intelligence: obligations, evidence, risks, deadlines, and readiness in one view</p>
@@ -667,12 +681,52 @@
     </section>
 
     <!-- SKILLS -->
-    <section class="section section--tint" id="skills" aria-labelledby="skillsTitle">
+    <section class="section" id="skills" aria-labelledby="skillsTitle">
       <div class="container">
         <div class="section-head reveal">
           <p class="eyebrow eyebrow--numbered"><span class="sec-num">05</span><span class="sec-sep">/</span> Skills</p>
           <h2 class="section-title" id="skillsTitle">Core stack, proven on real builds.</h2>
           <p class="section-sub">Every capability below is backed by project evidence or internship experience.</p>
+        </div>
+        <div class="logo-loop reveal" aria-label="Verified technical stack ticker">
+          <div class="logo-loop__viewport">
+            <div class="logo-loop__track">
+              <ul class="logo-loop__group" aria-label="Core verified technologies">
+                <li class="logo-chip"><span>Python</span></li>
+                <li class="logo-chip"><span>JavaScript</span></li>
+                <li class="logo-chip"><span>TypeScript</span></li>
+                <li class="logo-chip"><span>HTML</span></li>
+                <li class="logo-chip"><span>CSS</span></li>
+                <li class="logo-chip"><span>React.js</span></li>
+                <li class="logo-chip"><span>Next.js</span></li>
+                <li class="logo-chip"><span>Flask</span></li>
+                <li class="logo-chip"><span>FastAPI</span></li>
+                <li class="logo-chip"><span>PostgreSQL</span></li>
+                <li class="logo-chip"><span>MongoDB</span></li>
+                <li class="logo-chip"><span>Firebase</span></li>
+                <li class="logo-chip"><span>Flutter</span></li>
+                <li class="logo-chip"><span>Scikit-learn</span></li>
+                <li class="logo-chip"><span>Solidity</span></li>
+              </ul>
+              <ul class="logo-loop__group" aria-hidden="true">
+                <li class="logo-chip"><span>Python</span></li>
+                <li class="logo-chip"><span>JavaScript</span></li>
+                <li class="logo-chip"><span>TypeScript</span></li>
+                <li class="logo-chip"><span>HTML</span></li>
+                <li class="logo-chip"><span>CSS</span></li>
+                <li class="logo-chip"><span>React.js</span></li>
+                <li class="logo-chip"><span>Next.js</span></li>
+                <li class="logo-chip"><span>Flask</span></li>
+                <li class="logo-chip"><span>FastAPI</span></li>
+                <li class="logo-chip"><span>PostgreSQL</span></li>
+                <li class="logo-chip"><span>MongoDB</span></li>
+                <li class="logo-chip"><span>Firebase</span></li>
+                <li class="logo-chip"><span>Flutter</span></li>
+                <li class="logo-chip"><span>Scikit-learn</span></li>
+                <li class="logo-chip"><span>Solidity</span></li>
+              </ul>
+            </div>
+          </div>
         </div>
         <div class="skills-grid">
           <article class="card reveal" data-tilt-3d data-tilt-max="2">
@@ -735,31 +789,60 @@
           <li><strong>2026</strong><span>Team Lead Intern · SHE Software Solutions</span></li>
           <li><strong>Now</strong><span>TaxShield + Faculty Patent Verification Portal</span></li>
         </ol>
-        <div class="book book--3d reveal" id="book" data-tilt-3d data-tilt-max="2">
-          <div class="book__frame">
-            <button class="book__nav book__nav--prev" id="bookPrev" type="button" aria-label="Previous chapter"><i class="bx bx-chevron-left" aria-hidden="true"></i></button>
-            <div class="book__viewport">
-              <div class="book__spine" aria-hidden="true"></div>
-              <article class="book__page" id="bookPage" aria-live="polite" aria-atomic="true">
-                <p class="book__chapter" id="bookKicker">Chapter 01 / 07</p>
-                <p class="book__here" id="bookHere" hidden><span aria-hidden="true">→</span> You are here</p>
-                <h3 id="bookTitle">The Beginning</h3>
-                <p class="book__role" id="bookRole">B.Tech Artificial Intelligence &amp; Data Science • 2024–2028</p>
-                <p class="book__body" id="bookBody">RP Sarathy Institute of Technology. CGPA 8.01/10. Foundation in programming, data, and systems thinking.</p>
-                <ul class="book__list" id="bookList"></ul>
-                <p class="book__meta" id="bookMeta"></p>
-              </article>
+        <div class="book book--3d reveal" id="book" data-tilt-3d data-tilt-max="1.5">
+          <div class="book__stage">
+            <button class="book__nav book__nav--prev" id="bookPrev" type="button" aria-label="Previous chapter"><svg viewBox="0 0 24 24" aria-hidden="true"><polyline points="15 18 9 12 15 6"/></svg></button>
+            <div class="book__hardcover">
+              <div class="book__spread">
+                <aside class="book__leaf book__leaf--left" aria-label="Book contents index">
+                  <div class="book__paper-head">
+                    <span class="book__folio">PORTFOLIO CHRONICLE</span>
+                    <span class="book__folio-sub">2024 – PRESENT</span>
+                  </div>
+                  <h4 class="book__toc-heading">Contents</h4>
+                  <ol class="book__toc" id="bookToc" aria-label="Jump to chapter">
+                    <li><button type="button" data-toc="0" aria-current="step"><span class="toc-num">01</span><span class="toc-title">The Beginning</span></button></li>
+                    <li><button type="button" data-toc="1"><span class="toc-num">02</span><span class="toc-title">Exploring Blockchain</span></button></li>
+                    <li><button type="button" data-toc="2"><span class="toc-num">03</span><span class="toc-title">Building for Industry</span></button></li>
+                    <li><button type="button" data-toc="3"><span class="toc-num">04</span><span class="toc-title">Taking Leadership</span></button></li>
+                    <li><button type="button" data-toc="4"><span class="toc-num">05</span><span class="toc-title">Building Products</span></button></li>
+                    <li><button type="button" data-toc="5"><span class="toc-num">06</span><span class="toc-title">Current Chapter</span></button></li>
+                    <li><button type="button" data-toc="6"><span class="toc-num">07</span><span class="toc-title">What's Next</span></button></li>
+                  </ol>
+                  <div class="book__paper-foot">
+                    <span>Mohan Prabu K</span>
+                    <span aria-hidden="true">i</span>
+                  </div>
+                </aside>
+                <div class="book__spine" aria-hidden="true"></div>
+                <div class="book__leaf book__leaf--right">
+                  <article class="book__page" id="bookPage" aria-live="polite" aria-atomic="true">
+                    <header class="book__page-top">
+                      <p class="book__chapter" id="bookKicker">Chapter 01 / 07</p>
+                      <p class="book__here" id="bookHere" hidden><span aria-hidden="true">→</span> You are here</p>
+                    </header>
+                    <h3 id="bookTitle">The Beginning</h3>
+                    <p class="book__role" id="bookRole">B.Tech Artificial Intelligence &amp; Data Science • 2024–2028</p>
+                    <p class="book__body" id="bookBody">RP Sarathy Institute of Technology. Building foundations in programming, data, and systems thinking.</p>
+                    <ul class="book__list" id="bookList"></ul>
+                    <footer class="book__page-foot">
+                      <p class="book__meta" id="bookMeta">CGPA: 8.01 / 10</p>
+                      <span class="book__page-no" id="bookPageNo" aria-hidden="true">01</span>
+                    </footer>
+                  </article>
+                </div>
+              </div>
             </div>
-            <button class="book__nav book__nav--next" id="bookNext" type="button" aria-label="Next chapter"><i class="bx bx-chevron-right" aria-hidden="true"></i></button>
+            <button class="book__nav book__nav--next" id="bookNext" type="button" aria-label="Next chapter"><svg viewBox="0 0 24 24" aria-hidden="true"><polyline points="9 18 15 12 9 6"/></svg></button>
           </div>
           <div class="book__footer">
             <div class="book__mnav" aria-label="Journey chapter navigation">
-              <button class="btn btn--secondary btn--sm book__mbtn" id="bookPrevM" type="button" aria-label="Previous chapter"><i class="bx bx-chevron-left" aria-hidden="true"></i> Prev</button>
+              <button class="btn btn--secondary btn--sm book__mbtn" id="bookPrevM" type="button" aria-label="Previous chapter"><svg viewBox="0 0 24 24" aria-hidden="true"><polyline points="15 18 9 12 15 6"/></svg> Prev</button>
               <span class="book__counter" id="bookCounter" aria-live="polite">01 / 07</span>
-              <button class="btn btn--secondary btn--sm book__mbtn" id="bookNextM" type="button" aria-label="Next chapter">Next <i class="bx bx-chevron-right" aria-hidden="true"></i></button>
+              <button class="btn btn--secondary btn--sm book__mbtn" id="bookNextM" type="button" aria-label="Next chapter">Next <svg viewBox="0 0 24 24" aria-hidden="true"><polyline points="9 18 15 12 9 6"/></svg></button>
             </div>
             <div class="book__dots" id="bookDots" role="tablist" aria-label="Journey chapters"></div>
-            <p class="book__hint">Click • Arrow keys • Swipe on mobile</p>
+            <p class="book__hint">Click page • Arrow keys • Swipe on mobile</p>
             <div class="book__progress" aria-hidden="true"><span id="bookProgress"></span></div>
           </div>
         </div>
@@ -771,7 +854,7 @@
             <li>Chapter 04 — Taking Leadership: Team Lead Intern, SHE Software Solutions, June 2026 – Present. Leading Full-Stack and Data Analytics teams across 3 projects.</li>
             <li>Chapter 05 — Building Products: InternFlow and AgroSense AI, completed.</li>
             <li>Chapter 06 — Current Chapter: TaxShield and Faculty Patent Verification Portal, currently building. You are here.</li>
-            <li>Chapter 07 — What's Next: Full-Stack, AI, Web3, product engineering, continuous learning.</li>
+            <li>Chapter 07 — What's Next: Full-Stack, Software Dev, Data Analyst, Data Scientist, Financial Analysis, Product Management.</li>
           </ol>
         </noscript>
       </div>
@@ -815,23 +898,83 @@
     </section>
 
     <!-- HOW I SHIP -->
-    <section class="section" id="ship" aria-labelledby="shipTitle">
-      <div class="container split">
-        <div class="reveal">
-          <p class="eyebrow">Process</p>
-          <h2 class="section-title" id="shipTitle">HOW I SHIP</h2>
-          <ol class="steps">
-            <li><strong>01 — Understand</strong><span>Problem, users, constraints</span></li>
-            <li><strong>02 — Design</strong><span>Simple, clean UX first</span></li>
-            <li><strong>03 — Build</strong><span>Full-stack + AI + document workflows</span></li>
-            <li><strong>04 — Test</strong><span>Real cases, edge cases</span></li>
-            <li><strong>05 — Deliver</strong><span>Ship, measure, iterate</span></li>
-          </ol>
+    <section class="section section--tint" id="ship" aria-labelledby="shipTitle">
+      <div class="container ship-stack">
+        <div class="ship-stepper-block reveal">
+          <div class="section-head">
+            <p class="eyebrow">Process</p>
+            <h2 class="section-title" id="shipTitle">HOW I SHIP</h2>
+            <p class="section-sub">Six-stage engineering workflow from discovery through delivery.</p>
+          </div>
+
+          <div class="stepper" id="shipStepper">
+            <div class="stepper__nav" role="tablist" aria-label="How I ship stages">
+              <div class="stepper__line" aria-hidden="true"><span class="stepper__line-fill" id="stepperProgress"></span></div>
+
+              <button type="button" class="stepper__btn is-active" id="step-tab-0" role="tab" aria-selected="true" aria-controls="shipPanel" data-step="0">
+                <span class="stepper__badge" aria-hidden="true">01</span>
+                <span class="stepper__meta">
+                  <strong>Understand</strong>
+                  <span>Problem, users, constraints</span>
+                </span>
+              </button>
+
+              <button type="button" class="stepper__btn" id="step-tab-1" role="tab" aria-selected="false" aria-controls="shipPanel" tabindex="-1" data-step="1">
+                <span class="stepper__badge" aria-hidden="true">02</span>
+                <span class="stepper__meta">
+                  <strong>Design</strong>
+                  <span>Simple, clean UX first</span>
+                </span>
+              </button>
+
+              <button type="button" class="stepper__btn" id="step-tab-2" role="tab" aria-selected="false" aria-controls="shipPanel" tabindex="-1" data-step="2">
+                <span class="stepper__badge" aria-hidden="true">03</span>
+                <span class="stepper__meta">
+                  <strong>Develop</strong>
+                  <span>Frontend, APIs, core logic</span>
+                </span>
+              </button>
+
+              <button type="button" class="stepper__btn" id="step-tab-3" role="tab" aria-selected="false" aria-controls="shipPanel" tabindex="-1" data-step="3">
+                <span class="stepper__badge" aria-hidden="true">04</span>
+                <span class="stepper__meta">
+                  <strong>Integrate</strong>
+                  <span>Full-stack + AI + document workflows</span>
+                </span>
+              </button>
+
+              <button type="button" class="stepper__btn" id="step-tab-4" role="tab" aria-selected="false" aria-controls="shipPanel" tabindex="-1" data-step="4">
+                <span class="stepper__badge" aria-hidden="true">05</span>
+                <span class="stepper__meta">
+                  <strong>Test</strong>
+                  <span>Real cases, edge cases</span>
+                </span>
+              </button>
+
+              <button type="button" class="stepper__btn" id="step-tab-5" role="tab" aria-selected="false" aria-controls="shipPanel" tabindex="-1" data-step="5">
+                <span class="stepper__badge" aria-hidden="true">06</span>
+                <span class="stepper__meta">
+                  <strong>Deliver</strong>
+                  <span>Ship, measure, iterate</span>
+                </span>
+              </button>
+            </div>
+
+            <div class="stepper__panel card" id="shipPanel" role="tabpanel" aria-labelledby="step-tab-0" aria-live="polite">
+              <p class="stepper__kicker" id="stepperKicker">Stage 01 / 06</p>
+              <h3 id="stepperHeading">01 — Understand</h3>
+              <p class="stepper__lead" id="stepperLead">Problem, users, constraints</p>
+              <p class="stepper__detail" id="stepperDetail">Define operational bottlenecks, user workflows, and realistic scope boundaries upfront — from scattered recruitment spreadsheets in InternFlow to compliance evidence tracking in TaxShield.</p>
+            </div>
+          </div>
         </div>
-        <div class="reveal">
-          <p class="eyebrow">Capabilities</p>
-          <h2 class="section-title">WHAT I BUILD</h2>
-          <div class="cap-strip">
+
+        <div class="ship-cap-block reveal">
+          <div class="ship-cap-head">
+            <p class="eyebrow">Capabilities</p>
+            <h2 class="section-title">WHAT I BUILD</h2>
+          </div>
+          <div class="cap-strip cap-strip--grid">
             <a href="#project-internflow">Full-Stack Applications</a>
             <a href="#project-agrosense">AI / ML Systems</a>
             <a href="#project-fpp">Document Intelligence</a>
@@ -843,7 +986,7 @@
     </section>
 
     <!-- CURRENTLY EXPLORING OPPORTUNITIES -->
-    <section class="section section--tint" id="opportunities" aria-labelledby="oppTitle">
+    <section class="section" id="opportunities" aria-labelledby="oppTitle">
       <div class="container">
         <div class="section-head reveal">
           <p class="eyebrow eyebrow--numbered"><span class="sec-num">07</span><span class="sec-sep">/</span> Opportunities</p>
@@ -895,7 +1038,7 @@
     </section>
 
     <!-- RESUME -->
-    <section class="section" id="resume" aria-labelledby="resumeTitle">
+    <section class="section section--tint" id="resume" aria-labelledby="resumeTitle">
       <div class="container resume-band reveal">
         <div>
           <p class="eyebrow">Resume</p>
@@ -910,7 +1053,7 @@
     </section>
 
     <!-- VERIFY -->
-    <section class="section section--tint" id="verify" aria-labelledby="verifyTitle">
+    <section class="section" id="verify" aria-labelledby="verifyTitle">
       <div class="container">
         <div class="section-head reveal">
           <p class="eyebrow">Proof</p>
@@ -931,7 +1074,7 @@
     </section>
 
     <!-- CONTACT -->
-    <section class="section" id="contact" aria-labelledby="contactTitle">
+    <section class="section section--tint" id="contact" aria-labelledby="contactTitle">
       <div class="container split">
         <div class="reveal">
           <p class="eyebrow eyebrow--numbered"><span class="sec-num">08</span><span class="sec-sep">/</span> Contact</p>
@@ -977,7 +1120,76 @@
     </div>
   </footer>
 
-  <button class="back-to-top" id="backToTop" type="button" aria-label="Back to top"><i class="bx bx-chevron-up" aria-hidden="true"></i></button>
+  <!-- Mobile Bottom Dock Navigation (replaces mobile drawer <= 900px) -->
+  <nav class="mobile-dock" id="mobileDock" aria-label="Mobile quick navigation">
+    <div class="dock-popover" id="dockMoreMenu" role="menu" aria-label="Additional portfolio sections" hidden>
+      <a href="#interests" class="dock-popover__item" role="menuitem">
+        <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 2l3.09 6.26L22 9.27l-5 4.87 1.18 6.88L12 17.77l-6.18 3.25L7 14.14 2 9.27l6.91-1.01L12 2z"/></svg>
+        <span>Areas of Interest</span>
+      </a>
+      <a href="#realworld" class="dock-popover__item" role="menuitem">
+        <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M9 12l2 2 4-4m6 2a9 9 0 11-18 0 9 9 0 0118 0z"/></svg>
+        <span>Real-World Experience</span>
+      </a>
+      <a href="#inside" class="dock-popover__item" role="menuitem">
+        <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 6h16M4 12h16M4 18h10"/></svg>
+        <span>Inside the Build</span>
+      </a>
+      <a href="#building" class="dock-popover__item" role="menuitem">
+        <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M14.7 6.3a1 1 0 000 1.4l1.6 1.6a1 1 0 001.4 0l3.77-3.77a6 6 0 01-7.94 7.94l-6.91 6.91a2.12 2.12 0 01-3-3l6.91-6.91a6 6 0 017.94-7.94l-3.76 3.76z"/></svg>
+        <span>Currently Building</span>
+      </a>
+      <a href="#opportunities" class="dock-popover__item" role="menuitem">
+        <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M21 13.255A23.931 23.931 0 0112 15c-3.183 0-6.22-.62-9-1.745M16 6V4a2 2 0 00-2-2h-4a2 2 0 00-2 2v2m4 6h.01M5 20h14a2 2 0 002-2V8a2 2 0 00-2-2H5a2 2 0 00-2 2v10a2 2 0 002 2z"/></svg>
+        <span>Opportunities</span>
+      </a>
+      <a href="#resume" class="dock-popover__item" role="menuitem">
+        <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M14 2H6a2 2 0 00-2 2v16a2 2 0 002 2h12a2 2 0 002-2V8z"/><polyline points="14 2 14 8 20 8"/></svg>
+        <span>Resume</span>
+      </a>
+      <a href="#verify" class="dock-popover__item" role="menuitem">
+        <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"/><path d="M9 12l2 2 4-4"/></svg>
+        <span>Verify My Work</span>
+      </a>
+    </div>
+
+    <div class="dock-bar" aria-label="Primary mobile sections">
+      <a href="#home" class="dock-item is-active" data-dock-link="home" aria-label="Home">
+        <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 9l9-7 9 7v11a2 2 0 01-2 2H5a2 2 0 01-2-2z"/><polyline points="9 22 9 12 15 12 15 22"/></svg>
+        <span class="dock-item__label" aria-hidden="true">Home</span>
+      </a>
+      <a href="#about" class="dock-item" data-dock-link="about" aria-label="About and Interests">
+        <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M20 21v-2a4 4 0 00-4-4H8a4 4 0 00-4 4v2"/><circle cx="12" cy="7" r="4"/></svg>
+        <span class="dock-item__label" aria-hidden="true">About</span>
+      </a>
+      <a href="#experience" class="dock-item" data-dock-link="experience" aria-label="Experience">
+        <svg viewBox="0 0 24 24" aria-hidden="true"><rect x="2" y="7" width="20" height="14" rx="2"/><path d="M16 21V5a2 2 0 00-2-2h-4a2 2 0 00-2 2v16"/></svg>
+        <span class="dock-item__label" aria-hidden="true">Exp</span>
+      </a>
+      <a href="#projects" class="dock-item" data-dock-link="projects" aria-label="Projects">
+        <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M22 19a2 2 0 01-2 2H4a2 2 0 01-2-2V5a2 2 0 012-2h5l2 3h9a2 2 0 012 2z"/></svg>
+        <span class="dock-item__label" aria-hidden="true">Work</span>
+      </a>
+      <a href="#skills" class="dock-item" data-dock-link="skills" aria-label="Skills">
+        <svg viewBox="0 0 24 24" aria-hidden="true"><polygon points="12 2 2 7 12 12 22 7 12 2"/><polyline points="2 17 12 22 22 17"/><polyline points="2 12 12 17 22 12"/></svg>
+        <span class="dock-item__label" aria-hidden="true">Skills</span>
+      </a>
+      <a href="#journey" class="dock-item" data-dock-link="journey" aria-label="Journey">
+        <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 19.5A2.5 2.5 0 016.5 17H20"/><path d="M6.5 2H20v20H6.5A2.5 2.5 0 014 19.5v-15A2.5 2.5 0 016.5 2z"/></svg>
+        <span class="dock-item__label" aria-hidden="true">Journey</span>
+      </a>
+      <a href="#contact" class="dock-item" data-dock-link="contact" aria-label="Contact">
+        <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 4h16c1.1 0 2 .9 2 2v12c0 1.1-.9 2-2 2H4c-1.1 0-2-.9-2-2V6c0-1.1.9-2 2-2z"/><polyline points="22 6 12 13 2 6"/></svg>
+        <span class="dock-item__label" aria-hidden="true">Contact</span>
+      </a>
+      <button type="button" class="dock-item dock-item--more" id="dockMoreBtn" aria-label="More sections" aria-haspopup="menu" aria-expanded="false" aria-controls="dockMoreMenu">
+        <svg viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="3" width="7" height="7" rx="1.5"/><rect x="14" y="3" width="7" height="7" rx="1.5"/><rect x="3" y="14" width="7" height="7" rx="1.5"/><rect x="14" y="14" width="7" height="7" rx="1.5"/></svg>
+        <span class="dock-item__label" aria-hidden="true">More</span>
+      </button>
+    </div>
+  </nav>
+
+  <button class="back-to-top" id="backToTop" type="button" aria-label="Back to top"><svg viewBox="0 0 24 24" aria-hidden="true"><polyline points="18 15 12 9 6 15"/></svg></button>
 
   <!-- Project report modal -->
   <div class="modal" id="infoModal" aria-hidden="true" role="dialog" aria-modal="true" aria-labelledby="infoTitle">
