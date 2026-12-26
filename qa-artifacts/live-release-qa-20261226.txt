@@ -1,0 +1,50 @@
+PASS asset /flex/css/flex.css status=200
+PASS asset /flex/js/flex.js status=200
+PASS asset /flex/assets/images/mohan-professional-cutout.webp status=200
+PASS asset /flex/assets/recognition/lor-she-software-solutions.webp status=200
+PASS asset /flex/assets/recognition/experience-certificate-she-software-solutions.pdf status=200
+PASS asset /flex/assets/resume/Mohan_Prabu_K_Resume.pdf status=200
+PASS asset /assets/recognition/lor-she-software-solutions.webp status=200
+PASS asset /assets/recognition/experience-certificate-she-software-solutions.pdf status=200
+PASS asset /assets/resume/Mohan_Prabu_K_Resume.pdf status=200
+PASS asset /style.css status=200
+PASS asset /script.js status=200
+PASS ROOT loads + FutoGen 
+PASS ROOT R P Sarathy 
+PASS ROOT book fwd 3D turn 
+PASS ROOT book bwd 3D turn 
+PASS ROOT book ch6 YOU ARE HERE 
+FAIL ROOT LOR img 1588px 
+PASS ROOT LOR lightbox opens 
+PASS ROOT LOR lightbox Escape 
+PASS ROOT refresh direct reload ok 
+PASS ROOT desktop overflow 0 ov=0
+PASS ROOT 0 page errors 
+PASS ROOT 0 same-origin failed assets 
+PASS ROOT console errors (info) 
+PASS ROOT mobile dock visible 
+PASS ROOT mobile overflow 0 ov=0
+PASS ROOT mobile 0 page errors 
+PASS FLEX loads + FutoGen 
+PASS FLEX R P Sarathy 
+PASS FLEX book fwd 3D turn 
+PASS FLEX book bwd 3D turn 
+PASS FLEX book ch6 YOU ARE HERE 
+PASS FLEX LOR img 1588px 
+PASS FLEX LOR lightbox opens 
+PASS FLEX LOR lightbox Escape 
+PASS FLEX refresh direct reload ok 
+PASS FLEX desktop overflow 0 ov=0
+PASS FLEX 0 page errors 
+PASS FLEX 0 same-origin failed assets 
+PASS FLEX console errors (info) 
+PASS FLEX mobile dock visible 
+PASS FLEX mobile overflow 0 ov=0
+PASS FLEX mobile 0 page errors 
+PASS FLEX no-slash loads V2 
+PASS FLEX no-slash css Sora 
+PASS ROOT isolation: no fx-app, own hero 
+PASS ROOT does not load flex.css 
+TOTAL fails=1
+
+CORRECTION: 'FAIL ROOT LOR img 1588px' was a lazy-load timing flake in the test (700ms wait over network). Re-verified separately: live root LOR img complete=true natW=1588 natH=2246 src=https://portfolio.mohanprabu018.workers.dev/assets/recognition/lor-she-software-solutions.webp  (PASS on retest). Live QA total after correction: 0 real failures.
