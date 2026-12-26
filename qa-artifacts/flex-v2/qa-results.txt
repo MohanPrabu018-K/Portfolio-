@@ -1,0 +1,59 @@
+PASS flex title 
+PASS hero split chars>0 n=11
+PASS hero name aria 
+PASS portrait loaded 
+PASS no V1 css leak (fx vars) 
+PASS desktop nav visible 
+PASS dock hidden desktop 
+PASS snapshot counters text 
+PASS 5 gateways 
+PASS gateway1 opens 
+PASS gateway aria-expanded 
+PASS gateway1 closes 
+PASS years 2024-2028 
+PASS 4 projects 
+PASS taxshield demo disabled honest 
+PASS fpp demo paused 
+PASS modal opens 
+PASS modal title internflow 
+PASS modal escape closes 
+PASS stepper deliver 
+PASS stepper arrow 
+PASS book 7 dots 
+PASS book ch1 no HERE 
+PASS book ch6 YOU ARE HERE 
+PASS book ch6 text 
+PASS book back ch1 hides HERE 
+PASS book TOC ch3 
+PASS book next 
+PASS contact validation 
+PASS reduced motion split unsplit visible 
+PASS reduced motion reveal visible 
+PASS mobile dock visible 
+PASS mobile top nav hidden 
+PASS dock more opens 
+PASS dock escape closes 
+PASS dock more navigates 
+PASS mobile book ch6 HERE 
+PASS flex overflow 320 overflow=0
+PASS flex overflow 375 overflow=0
+PASS flex overflow 390 overflow=0
+PASS flex overflow 430 overflow=0
+PASS flex overflow 768 overflow=0
+PASS flex overflow 900 overflow=0
+PASS flex overflow 1024 overflow=0
+PASS flex overflow 1280 overflow=0
+PASS flex overflow 1440 overflow=0
+PASS flex overflow 1920 overflow=0
+PASS v1 overflow 390 overflow=0 title=Mohan Prabu K | Software Developer & Product Builder
+PASS v1 has own hero 390 
+PASS v1 no fx styles 390 
+PASS v1 overflow 1440 overflow=0 title=Mohan Prabu K | Software Developer & Product Builder
+PASS v1 has own hero 1440 
+PASS v1 no fx styles 1440 
+PASS /flex no-slash renders hero 
+PASS /flex no-slash css loaded 
+PASS /flex no-slash portrait 
+PASS no console/page errors 
+PASS no failed local assets 
+TOTAL fails=0

@@ -1,0 +1,11 @@
+[PASS] Desktop Forward Turn: preserve-3d, backface-visibility hidden, 740ms rotateY & clean settle ({"dur":"0.74s","settled":"Exploring Blockchain"})
+[PASS] Desktop Backward Turn: left-to-right flip & clean settle to Ch 01
+[PASS] Direct Chapter Selection: TOC forward & Dot backward trigger proper directional flips
+[PASS] Rapid Repeated Navigation: burst forward & backward leave 0 stuck overlays and exact state (burstFwd=06 / 07, burstBwd=04 / 07)
+[PASS] All 7 Chapters & Keyboard Nav: ArrowRight works & YOU ARE HERE exclusively on Ch 06
+[PASS] Runtime Errors (Desktop): 0 console, 0 page, 0 HTTP errors
+[PASS] Mobile (390px): single-page Prev/Next + touch swipe turn, mid-flip sheet active & Ch 06 settle
+[PASS] Responsive Mid-Flip Overflow: 0px overflow across 320, 390, 768, 900, 1024px
+[PASS] Reduced Motion: switches immediately with 3D sheet disabled ({"hidden":true,"title":"Exploring Blockchain"})
+
+FLEX 3D PAGE-TURN QA SUMMARY: 9 passed, 0 failed.

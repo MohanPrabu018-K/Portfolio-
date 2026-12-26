@@ -75,7 +75,7 @@ const JOURNEY = [
   {
     title: "The Beginning",
     role: "B.Tech Artificial Intelligence & Data Science • 2024–2028",
-    body: "RP Sarathy Institute of Technology. Building foundations in programming, data, and systems thinking.",
+    body: "R P Sarathy Institute of Technology. Building foundations in programming, data, and systems thinking.",
     list: [],
     meta: "CGPA: 8.01 / 10"
   },
@@ -89,16 +89,16 @@ const JOURNEY = [
   {
     title: "Building for Industry",
     role: "Flutter Developer Intern • SHE Software Solutions",
-    body: "Built the Employee Barcode Management System with Flutter + Firebase — now used by the company for employee and intern ID management.",
-    list: ["Flutter + Firebase", "Production usage"],
-    meta: "March 2026 – May 2026"
+    body: "Independently designed and built the Employee Barcode Management System / ID Generator with Flutter + Firebase — now in active daily use at the company.",
+    list: ["Flutter + Firebase", "Employee & intern ID barcode workflow", "Active daily company usage"],
+    meta: "02 March 2026 – 31 May 2026"
   },
   {
     title: "Taking Leadership",
     role: "Team Lead Intern • SHE Software Solutions",
-    body: "Leading Full-Stack and Data Analytics teams across 3 company projects: task allocation, sprint planning, progress tracking, and execution delivery.",
-    list: ["Task allocation & planning", "Full-Stack + Data Analytics teams", "Cross-team coordination", "Execution across 3 projects"],
-    meta: "June 2026 – Present"
+    body: "Promoted on performance during an 8-month continuous internship (02 Mar – 31 Oct 2026). Led interns across 3 projects and received an Experience Certificate and Letter of Recommendation from Founder & CEO Swethaa B.",
+    list: ["Promoted from Flutter Intern", "Coordinated 3 company projects", "Code reviews & delivery tracking", "Official Experience Certificate & LOR (Dec 2026)"],
+    meta: "01 June 2026 – 31 October 2026"
   },
   {
     title: "Building Products",
@@ -109,10 +109,10 @@ const JOURNEY = [
   },
   {
     title: "Current Chapter",
-    role: "TaxShield • FPP",
-    body: "Currently building a tax-readiness intelligence platform and the Faculty Patent Verification Portal.",
-    list: ["TaxShield — currently working", "FPP — currently working"],
-    meta: "In progress",
+    role: "FutoGen Technologies • TaxShield • FPP",
+    body: "Joined FutoGen Technologies Private Limited as a Software Developer Intern on 25 November 2026 (Remote), while continuing active product builds.",
+    list: ["FutoGen Technologies — Software Developer Intern (Current)", "TaxShield — active build", "FPP — active build"],
+    meta: "Since 25 Nov 2026 · Active",
     here: true
   },
   {
@@ -412,9 +412,9 @@ function initShipStepper() {
 function initNav() {
   const header = $("#header");
   const links = $$(".nav__link");
-  const navSections = ["home", "about", "interests", "experience", "projects", "skills", "journey", "opportunities", "contact", "resume"]
+  const navSections = ["home", "about", "interests", "experience", "recognition", "projects", "skills", "journey", "opportunities", "contact", "resume"]
     .map((id) => document.getElementById(id)).filter(Boolean);
-  const allSections = ["home", "about", "interests", "experience", "realworld", "projects", "inside", "skills", "journey", "building", "ship", "opportunities", "resume", "verify", "contact"]
+  const allSections = ["home", "about", "interests", "experience", "realworld", "recognition", "projects", "inside", "skills", "journey", "building", "ship", "opportunities", "resume", "verify", "contact"]
     .map((id) => document.getElementById(id)).filter(Boolean);
 
   const dockLinks = $$(".dock-item[data-dock-link]");
@@ -571,8 +571,18 @@ function initReveal() {
     entries.forEach((en) => {
       if (en.isIntersecting) { en.target.classList.add("visible"); io.unobserve(en.target); }
     });
-  }, { threshold: 0.12 });
+  }, { threshold: 0.01 });
   els.forEach((e) => io.observe(e));
+
+  document.addEventListener("click", (e) => {
+    const a = e.target.closest('a[href^="#"]');
+    if (!a) return;
+    const id = a.getAttribute("href").slice(1);
+    const target = id ? document.getElementById(id) : null;
+    if (!target) return;
+    if (target.classList.contains("reveal")) target.classList.add("visible");
+    $$(".reveal", target).forEach((el) => el.classList.add("visible"));
+  });
 }
 
 /* ---------- Photo subtle parallax ---------- */
@@ -626,101 +636,206 @@ function initPortraitParallax() {
 function initBook() {
   const page = $("#bookPage");
   if (!page) return;
-  let index = 0;
+  const bookEl = $("#book"),
+    spread = $("#bookSpread") || $(".book__spread") || page,
+    sheet = $("#bookSheet"),
+    sheetFront = $("#bookSheetFront");
   const kicker = $("#bookKicker"), title = $("#bookTitle"),
     role = $("#bookRole"), body = $("#bookBody"),
     list = $("#bookList"), meta = $("#bookMeta"),
     dots = $("#bookDots"), progress = $("#bookProgress"),
-    pageNo = $("#bookPageNo");
+    pageNo = $("#bookPageNo"), hereEl = $("#bookHere"),
+    counter = $("#bookCounter");
   const tocBtns = $$("#bookToc [data-toc]");
 
   dots.innerHTML = JOURNEY.map((_, i) =>
     `<button type="button" role="tab" aria-label="Go to chapter ${i + 1}" aria-selected="${i === 0}"></button>`).join("");
   const dotBtns = $$("button", dots);
 
-  function renderRole(raw) {
+  const FLIP_MS = 740;
+  let index = 0;
+  let inFlight = null;
+
+  function applyRole(roleEl, raw) {
     const parts = raw.split(" • ");
     if (parts.length === 2 && !parts[0].includes("InternFlow") && !parts[0].includes("TaxShield")) {
-      role.innerHTML = "";
+      roleEl.innerHTML = "";
       const main = document.createElement("span");
       main.className = "role-main";
       main.textContent = parts[0];
       const org = document.createElement("span");
       org.className = "role-org";
       org.textContent = parts[1];
-      role.append(main, org);
+      roleEl.append(main, org);
     } else {
-      role.textContent = raw;
+      roleEl.textContent = raw;
     }
   }
 
-  function render(dir = 1) {
-    const c = JOURNEY[index];
-    const hereEl = $("#bookHere");
-    const bookEl = $("#book");
-    const chStr = String(index + 1).padStart(2, "0");
-    kicker.textContent = `Chapter ${chStr} / ${String(JOURNEY.length).padStart(2, "0")}`;
+  function populatePage(chIdx) {
+    const c = JOURNEY[chIdx];
+    const chStr = String(chIdx + 1).padStart(2, "0");
+    const totalStr = String(JOURNEY.length).padStart(2, "0");
+    kicker.textContent = `Chapter ${chStr} / ${totalStr}`;
     title.textContent = c.title;
-    renderRole(c.role);
+    applyRole(role, c.role);
     body.textContent = c.body;
-    list.innerHTML = c.list.map((li) => `<li>${li}</li>`).join("");
+    list.innerHTML = "";
+    c.list.forEach((item) => {
+      const li = document.createElement("li");
+      li.textContent = item;
+      list.appendChild(li);
+    });
     list.hidden = c.list.length === 0;
     meta.textContent = c.meta;
     if (pageNo) pageNo.textContent = chStr;
     if (hereEl) hereEl.hidden = !c.here;
     if (bookEl) bookEl.classList.toggle("book--current", !!c.here);
-    dotBtns.forEach((d, i) => d.setAttribute("aria-selected", String(i === index)));
+  }
+
+  function populateSheetFront(chIdx) {
+    if (!sheetFront) return;
+    const c = JOURNEY[chIdx];
+    const chStr = String(chIdx + 1).padStart(2, "0");
+    const totalStr = String(JOURNEY.length).padStart(2, "0");
+    sheetFront.innerHTML = "";
+
+    const top = document.createElement("header");
+    top.className = "book__page-top";
+    const kp = document.createElement("p");
+    kp.className = "book__chapter";
+    kp.textContent = `Chapter ${chStr} / ${totalStr}`;
+    top.appendChild(kp);
+    if (c.here) {
+      const hp = document.createElement("p");
+      hp.className = "book__here";
+      hp.textContent = "→ You are here";
+      top.appendChild(hp);
+    }
+
+    const h3 = document.createElement("h3");
+    h3.textContent = c.title;
+    const rp = document.createElement("p");
+    rp.className = "book__role";
+    applyRole(rp, c.role);
+    const bp = document.createElement("p");
+    bp.className = "book__body";
+    bp.textContent = c.body;
+    sheetFront.append(top, h3, rp, bp);
+
+    if (c.list.length) {
+      const ul = document.createElement("ul");
+      ul.className = "book__list";
+      c.list.forEach((item) => {
+        const li = document.createElement("li");
+        li.textContent = item;
+        ul.appendChild(li);
+      });
+      sheetFront.appendChild(ul);
+    }
+
+    const foot = document.createElement("footer");
+    foot.className = "book__page-foot";
+    const mp = document.createElement("p");
+    mp.className = "book__meta";
+    mp.textContent = c.meta;
+    const pno = document.createElement("span");
+    pno.className = "book__page-no";
+    pno.textContent = chStr;
+    foot.append(mp, pno);
+    sheetFront.appendChild(foot);
+  }
+
+  function syncChrome(chIdx) {
+    const chStr = String(chIdx + 1).padStart(2, "0");
+    dotBtns.forEach((d, i) => d.setAttribute("aria-selected", String(i === chIdx)));
     tocBtns.forEach((b, i) => {
-      if (i === index) b.setAttribute("aria-current", "step");
+      if (i === chIdx) b.setAttribute("aria-current", "step");
       else b.removeAttribute("aria-current");
     });
-    progress.style.width = `${((index + 1) / JOURNEY.length) * 100}%`;
-    const counter = $("#bookCounter");
+    if (progress) progress.style.width = `${((chIdx + 1) / JOURNEY.length) * 100}%`;
     if (counter) counter.textContent = `${chStr} / ${String(JOURNEY.length).padStart(2, "0")}`;
-    if (!prefersReducedMotion()) {
-      page.classList.remove("turning", "turning-prev");
-      void page.offsetWidth;
-      page.classList.add(dir < 0 ? "turning-prev" : "turning");
-    }
   }
-  const next = () => { index = (index + 1) % JOURNEY.length; render(1); };
-  const prev = () => { index = (index - 1 + JOURNEY.length) % JOURNEY.length; render(-1); };
+
+  function finishFlip() {
+    if (!inFlight) return;
+    clearTimeout(inFlight.timer);
+    const committedIdx = inFlight.targetIndex;
+    inFlight = null;
+    if (sheet) {
+      sheet.hidden = true;
+      sheet.classList.remove("is-forward", "is-backward");
+    }
+    if (bookEl) bookEl.classList.remove("is-flipping-fwd", "is-flipping-bwd");
+    populatePage(committedIdx);
+  }
+
+  if (sheet) {
+    sheet.addEventListener("animationend", (e) => {
+      if (e.target === sheet) finishFlip();
+    });
+  }
+
+  function goTo(targetIdx, dir = 1) {
+    finishFlip();
+    if (targetIdx === index) return;
+    const prevIdx = index;
+    index = targetIdx;
+    syncChrome(index);
+
+    if (prefersReducedMotion() || !sheet || !sheetFront) {
+      if (sheet) sheet.hidden = true;
+      populatePage(index);
+      return;
+    }
+
+    if (dir >= 0) {
+      populateSheetFront(prevIdx);
+      populatePage(index);
+    } else {
+      populatePage(prevIdx);
+      populateSheetFront(index);
+    }
+
+    sheet.classList.remove("is-forward", "is-backward");
+    if (bookEl) bookEl.classList.remove("is-flipping-fwd", "is-flipping-bwd");
+    sheet.hidden = false;
+    void sheet.offsetWidth;
+    sheet.classList.add(dir >= 0 ? "is-forward" : "is-backward");
+    if (bookEl) bookEl.classList.add(dir >= 0 ? "is-flipping-fwd" : "is-flipping-bwd");
+    inFlight = { targetIndex: index, timer: setTimeout(finishFlip, FLIP_MS + 40) };
+  }
+
+  const next = () => goTo((index + 1) % JOURNEY.length, 1);
+  const prev = () => goTo((index - 1 + JOURNEY.length) % JOURNEY.length, -1);
 
   $("#bookNext").addEventListener("click", next);
   $("#bookPrev").addEventListener("click", prev);
   const nextM = $("#bookNextM"), prevM = $("#bookPrevM");
   if (nextM) nextM.addEventListener("click", next);
   if (prevM) prevM.addEventListener("click", prev);
-  dotBtns.forEach((d, i) => d.addEventListener("click", () => {
-    const dir = i >= index ? 1 : -1;
-    index = i;
-    render(dir);
-  }));
+  dotBtns.forEach((d, i) => d.addEventListener("click", () => goTo(i, i >= index ? 1 : -1)));
   tocBtns.forEach((b) => b.addEventListener("click", () => {
     const targetIdx = parseInt(b.dataset.toc || "0", 10);
-    const dir = targetIdx >= index ? 1 : -1;
-    index = targetIdx;
-    render(dir);
+    goTo(targetIdx, targetIdx >= index ? 1 : -1);
   }));
   document.addEventListener("keydown", (e) => {
-    const spread = $(".book__spread") || page;
+    const active = document.activeElement && document.activeElement.tagName;
+    if (active === "INPUT" || active === "TEXTAREA" || active === "SELECT") return;
     const r = spread.getBoundingClientRect();
     const inView = r.top < window.innerHeight && r.bottom > 0;
     if (!inView) return;
     if (e.key === "ArrowRight") next();
     if (e.key === "ArrowLeft") prev();
   });
-  // swipe
-  const touchSurface = $(".book__spread") || page;
   let sx = null;
-  touchSurface.addEventListener("touchstart", (e) => { sx = e.touches[0].clientX; }, { passive: true });
-  touchSurface.addEventListener("touchend", (e) => {
+  spread.addEventListener("touchstart", (e) => { sx = e.touches[0].clientX; }, { passive: true });
+  spread.addEventListener("touchend", (e) => {
     if (sx === null) return;
     const dx = e.changedTouches[0].clientX - sx;
     if (Math.abs(dx) > 40) (dx < 0 ? next : prev)();
     sx = null;
   }, { passive: true });
-  // click sides on active page leaf to turn (desktop)
   page.addEventListener("click", (e) => {
     if (e.target.closest("button, a")) return;
     const r = page.getBoundingClientRect();
@@ -728,7 +843,8 @@ function initBook() {
     if (x > 0.65) next();
     else if (x < 0.35) prev();
   });
-  render(1);
+  syncChrome(0);
+  populatePage(0);
 }
 
 /* ---------- Professional minimal 3D tilt: interpolated, capped, pointer-only ---------- */
@@ -1022,6 +1138,52 @@ function initDeepLinks() {
   }));
 }
 
+/* ---------- LOR full-letter lightbox ---------- */
+function initLorModal() {
+  const modal = $("#lorModal");
+  if (!modal) return;
+  let lastTrigger = null;
+
+  function openLor(trigger) {
+    lastTrigger = trigger || document.activeElement;
+    modal.classList.add("open");
+    modal.setAttribute("aria-hidden", "false");
+    document.body.style.overflow = "hidden";
+    const closeBtn = $(".lor-modal__close", modal);
+    if (closeBtn) closeBtn.focus();
+  }
+  function closeLor() {
+    if (!modal.classList.contains("open")) return;
+    modal.classList.remove("open");
+    modal.setAttribute("aria-hidden", "true");
+    document.body.style.overflow = "";
+    if (lastTrigger && lastTrigger.focus) lastTrigger.focus();
+  }
+
+  document.addEventListener("click", (e) => {
+    const openBtn = e.target.closest("[data-open-lor]");
+    if (openBtn) { openLor(openBtn); return; }
+    if (e.target.closest("[data-close-lor]")) closeLor();
+  });
+
+  document.addEventListener("keydown", (e) => {
+    if (!modal.classList.contains("open")) return;
+    if (e.key === "Escape") { e.preventDefault(); closeLor(); return; }
+    if (e.key === "Tab") {
+      const focusable = modal.querySelectorAll('button:not([disabled]), [href], [tabindex]:not([tabindex="-1"])');
+      if (!focusable.length) return;
+      const first = focusable[0], last = focusable[focusable.length - 1];
+      if (e.shiftKey) {
+        if (document.activeElement === first || !modal.contains(document.activeElement)) {
+          e.preventDefault(); last.focus();
+        }
+      } else if (document.activeElement === last || !modal.contains(document.activeElement)) {
+        e.preventDefault(); first.focus();
+      }
+    }
+  });
+}
+
 /* ---------- Contact form (mailto, no fake backend) ---------- */
 function initContact() {
   const form = $("#contactForm");
@@ -1064,6 +1226,7 @@ document.addEventListener("DOMContentLoaded", () => {
   initBook();
   initProjectCTAs();
   initProjectModals();
+  initLorModal();
   initDeepLinks();
   initHeroProof();
   initContact();

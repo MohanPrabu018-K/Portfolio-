@@ -1,0 +1,29 @@
+[PASS] Flex /flex (no slash): <base href='/flex/'> resolves portrait & nav ({"imgW":584,"navCount":9})
+[PASS] Flex Content & Confidentiality: exact milestones preserved & 0 leaks (leaks=0, missing=0)
+[PASS] Flex Experience: continuous single SHE organization card with 2 progression roles
+[PASS] Flex LOR Image: high-res WebP loaded & natural aspect ratio preserved ({"complete":true,"natW":1588,"natH":2246,"ratioDiff":0.000005095470514526745})
+[PASS] Flex Experience Certificate PDF: HTTP 200 & authentic byte payload ({"status":200,"bytes":244094})
+[PASS] Flex LOR Lightbox: open, scroll lock, Tab trap, Escape + focus restore & backdrop close
+[PASS] Flex Journey Book: 7 chapters, FutoGen on Ch06, YOU ARE HERE only Ch06 (fxHere=[false,false,false,false,false,true,false], hasFutoGen=true)
+[PASS] Flex Stepper: 6 intact stages & click/keyboard wrap preserved
+[PASS] Flex Contact Form: honest mailto draft readiness message
+[PASS] Flex Runtime: 0 console errors, 0 page errors, 0 HTTP >= 400 (c=0, p=0, http=0)
+[PASS] Root Content & Confidentiality: exact milestones preserved & 0 leaks (leaks=0, missing=0)
+[PASS] Root Experience: continuous SHE progression card with 2 roles
+[PASS] Root LOR Image: high-res WebP loaded & natural aspect ratio preserved ({"complete":true,"natW":1588,"natH":2246,"ratioDiff":0.0000013677716490523295})
+[PASS] Root Experience Certificate PDF: HTTP 200 & authentic byte payload ({"status":200,"bytes":244094})
+[PASS] Root LOR Lightbox: opens, traps focus, closes cleanly on Escape & restores focus
+[PASS] Root Journey Book: 7 chapters, FutoGen Ch06 & YOU ARE HERE only Ch06
+[PASS] Root Regressions: Snapshot 8.01 precision, 6-Stage Stepper & Contact mailto intact
+[PASS] Root Runtime: 0 console errors, 0 page errors, 0 HTTP >= 400 (c=0, p=0, http=0)
+[PASS] Flex Mobile Dock (390px): More menu navigates to #fx-recognition, reveals content & closes cleanly ({"hidden":true,"hash":"#fx-recognition","op":"1"})
+[PASS] Root Mobile Dock (390px): More menu navigates to #recognition, reveals content & closes cleanly ({"hidden":true,"hash":"#recognition","op":"1"})
+[PASS] Flex 900px Breakpoint: Mobile Dock active & Desktop nav hidden
+[PASS] Flex Reduced Motion: hero visible & logo loop static
+[PASS] Root Reduced Motion: hero visible & logo loop static
+[PASS] Flex Responsive: 0px overflow & 0 clipped headings across 10 viewports (320-1920)
+[PASS] Flex Desktop Nav: single-line across 1024-1920
+[PASS] Root Responsive: 0px overflow & 0 clipped headings across 10 viewports (320-1920)
+[PASS] Root Desktop Nav: single-line across 1024-1920
+
+MILESTONES DUAL-PORTFOLIO QA SUMMARY: 27 passed, 0 failed.
