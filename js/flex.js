@@ -467,7 +467,7 @@ function fxDeepLinks() {
     setTimeout(() => {
       const el = document.getElementById(a.getAttribute("href").slice(1)); if (!el) return;
       el.scrollIntoView({ behavior: reduced() ? "auto" : "smooth", block: "center" });
-      el.style.boxShadow = "0 0 0 3px rgba(37,99,235,.4)";
+      el.style.boxShadow = "0 0 0 3px rgba(53,99,233,.4)";
       setTimeout(() => el.style.boxShadow = "", 1600);
     }, 60);
   }));

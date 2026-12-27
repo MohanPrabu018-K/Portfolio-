@@ -216,3 +216,105 @@ Do not deploy until explicit approval.
   - Mobile After: `after-mobile-mid-flip-390.png`, `after-mobile-390.png`
 
 **Final Release Readiness Status: `READY FOR LOCAL REVIEW` (No commit, push, or deployment performed)**
+
+---
+
+## 14. Intelligent Authority Colour Transformation — V2 `/flex` Only (26 Dec 2026)
+
+Colour-system-only update. Modified: `flex/css/flex.css` (tokens + component colours) and one colour literal in `flex/js/flex.js` (deep-link highlight `rgba(37,99,235,.4)` → `rgba(53,99,233,.4)`). `flex/index.html` required no colour changes (`theme-color` already `#ffffff`). Root Normal Portfolio (`index.html`, `style.css`, `script.js`) **completely unchanged** — verified by `git diff` showing only `flex/` files. No commit, push, or deployment performed (local visual review only).
+
+### A. Centralized token system (exact palette)
+
+```css
+--fx-white:#ffffff;  --fx-navy:#14213d;   --fx-cobalt:#3563e9;
+--fx-teal:#16877a;   --fx-gold:#c5a66a;   --fx-slate:#64748b;
+--fx-border:#e8ecf3;
+```
+Legacy aliases repointed: `--fx-bg/--fx-surface/--fx-elev:#ffffff`, `--fx-ink:#14213d`, `--fx-muted:#64748b`, `--fx-accent:#3563e9`. Tints derived from palette colours at low alpha (`--fx-accent-soft:rgba(53,99,233,.07)`, `--fx-accent-border:rgba(53,99,233,.32)`, `--fx-teal-soft/-border`); shadows retinted to navy `rgba(20,33,61,…)` / cobalt `rgba(53,99,233,…)` (no blind replacement inside the Journey Book ivory/brown paper system).
+
+### B. Application highlights
+
+- **Pure white everywhere:** `.fx-section`, `.fx-snapshot`, hero and tinted sections are now solid `#FFFFFF` (tinted sections keep a `Border Grey` top/bottom separator instead of the old `#f8faff` wash); section/component gradients (hero, recognition, featured/SHE cards, resume band, project visuals, portrait arch, gateway stage/door) flattened to solid white or cobalt tint.
+- **Hero:** navy name/headings, cobalt `&`/keywords/CTAs, slate body, white secondary CTA with navy border, teal live dots, cobalt-tint arch with cobalt/teal orbs.
+- **Snapshot:** navy values, cobalt count-up numbers (`[data-fx-count]`), teal hover.
+- **Gateways:** white doors, cobalt handles/numbers/hints; revealed interiors now solid **Midnight Navy** (was blue gradient).
+- **Experience/Timeline:** navy headings, cobalt featured year/markers, teal year-list bullets, white cards.
+- **Recognition/LOR:** white section, white document frame with slate border + navy shadow; **Champagne Gold seal** (gold pill, navy text/dot) and gold top rule on the Experience Certificate card; cobalt “View Full Letter” button. Actual LOR image/PDF untouched.
+- **Projects/Skills/Stepper/Opportunities:** navy headings, cobalt actives/tags/timeline/stepper, teal supporting indicators (flow terminal pill, snapshot hover, dots/bullets).
+- **Journey Book:** warm ivory `#fffefa/#fdf6e7` paper, brown hardcover, folio gold-browns and 740ms 3D page-turn **unchanged**; only token-driven accents (role text, `YOU ARE HERE` pill, dots/progress) picked up cobalt automatically.
+- **Nav/Dock/Footer:** white surfaces, navy text/icons, cobalt active states, Border Grey separators. Dock labels changed slate → navy per brief.
+
+### C. Accessibility (computed)
+
+Contrast on white: Navy **15.97:1**, Cobalt **5.11:1**, Slate **4.76:1** (all WCAG AA pass for text); Teal **4.39:1** and Gold **2.32:1** are used decoratively only (dots, bullets, borders, tint fills, seal background) — never as body text; seal text is Navy on Gold = **6.87:1**. Semantic success/error colours retained. Focus-visible, keyboard nav, and reduced-motion behaviour unchanged (no JS logic touched except the one colour literal).
+
+### D. QA (executed locally, Chromium, `qa-artifacts/flex-colour-20261226/`)
+
+**All checks passed, 0 failures:** exact token values; every `main section` computed background = pure white `rgb(255,255,255)`; LOR seal gold/navy computed colours; book ivory paper retained + forward 3D turn + Ch.06 `YOU ARE HERE`; gateway open; LOR lightbox open/Escape; mobile Dock visible; **0px horizontal overflow at 320/375/390/430/768/900/1024/1280/1440/1920**; 0 console/page errors; 0 failed local assets. Screenshots: `colour-hero-1440.png`, `colour-recognition-1440.png`, `colour-recognition-390.png`, `colour-gateways-1440.png`, `colour-projects-1440.png`, `colour-book-ch6-1440.png`, `colour-mobile-390.png` — visually compared against the previously deployed V2 (tinted sections, `#2563eb` blue accents, blue-gradient gateway interiors, navy/amber LOR seal, ivory-tinted LOR frame): new look is uniformly pure white with navy typography, cobalt interaction, restrained teal, and gold reserved for recognition.
+
+**Colour Transformation Status: `READY FOR VISUAL REVIEW` (local only — no commit, push, or deployment)**
+
+---
+
+## 15. Royal Blue × Crimson Palette — V2 `/flex` Only (27 Dec 2026)
+
+Colour refinement replacing the §14 Intelligent Authority palette. Modified: `flex/css/flex.css` (tokens + component colours), one colour literal in `flex/js/flex.js` (deep-link highlight → `rgba(36,71,168,.4)`). `flex/index.html` unchanged (theme-color already `#ffffff`). Root Normal Portfolio completely unchanged (`git diff` on root files/assets empty). No commit, push, or deployment.
+
+### A. Exact tokens
+
+```css
+--fx-white:#ffffff;      --fx-royal-blue:#2447a8;  --fx-crimson:#c73550;
+--fx-navy:#172554;       --fx-slate:#64748b;       --fx-border:#e8ecf3;
+--fx-accent:#2447a8;     /* alias → Royal Blue */
+--fx-accent-soft:rgba(36,71,168,.07);  --fx-accent-border:rgba(36,71,168,.32);
+--fx-crimson-soft:rgba(199,53,80,.09); --fx-crimson-border:rgba(199,53,80,.45);
+```
+Old cobalt/teal/gold tokens and literals (`#3563e9`, `#16877a`, `#c5a66a`, `#14213d`) fully removed; shadows retinted to navy `rgba(23,37,84,…)` / royal `rgba(36,71,168,…)` / crimson `rgba(199,53,80,…)` (Journey Book ivory/brown paper system untouched).
+
+### B. Application
+
+- **Royal Blue:** primary buttons (white text; hover darkens to Midnight Navy), active nav/dock/stepper states, links, tags, snapshot numerals, timeline featured year, portrait arch tint, logo mark.
+- **Secondary buttons:** white background, Royal Blue border + text, Royal tint hover.
+- **Crimson (selective):** live/status dots, snapshot-card hover tint, timeline list bullets, real-world flow terminal pill, portrait teal-orb→crimson tint, certificate card top rule, and the **LOR seal** (crimson pill, white text/dot) — all small badges/indicators, never large fills.
+- **Midnight Navy:** headings, strong text, hero name, gateway interiors (solid navy behind white doors), barcode bars.
+- **Cool Grey/Border Grey:** supporting text, separators, card borders. All section backgrounds remain solid `#FFFFFF`.
+- **Journey Book:** ivory paper, brown hardcover, folio detailing, 740ms 3D turns, and Ch.06-only `YOU ARE HERE` preserved; token-driven accents (role line, badge, dots, progress) now resolve to Royal Blue.
+- **Bug fixed during QA:** `.fx-body a{color:inherit}` (0,1,1) outranked single-class `.fx-btn--*` colour rules, rendering anchor-button text navy (invisible on royal). Button colour rules raised to `.fx-body .fx-btn--primary/--secondary/--ghost/--link` specificity — verified computed white-on-royal and royal-on-white.
+
+### C. Contrast (computed, on white)
+
+Royal Blue **8.26:1** · Crimson **5.18:1** · Midnight Navy **14.69:1** · Cool Grey **4.76:1** — all WCAG AA pass for text; crimson is additionally reserved for badges/indicators per brief. Semantic success/error colours retained.
+
+### D. QA (executed locally, Chromium, `qa-artifacts/flex-royal-20261227/`)
+
+**All checks passed, 0 failures:** exact token values; every section pure white; primary button royal/white and secondary white/royal computed styles; crimson LOR seal; gateway open; book ivory + forward/backward 3D turns + Ch.06 `YOU ARE HERE`; LOR lightbox open/Escape; certificate/resume/report PDFs HTTP 200; contact validation; mobile Dock; reduced-motion instant book turn; **0px horizontal overflow at 320/375/390/430/768/1024/1280/1440/1920**; 0 console/page errors; 0 failed local assets. Screenshots: `royal-hero-1440.png`, `royal-recognition-1440.png`, `royal-gateways-1440.png`, `royal-projects-1440.png`, `royal-book-ch6-1440.png`, `royal-mobile-390.png`.
+
+**Royal Blue × Crimson Status: `READY FOR VISUAL REVIEW` (local only — no commit, push, or deployment)**
+
+---
+
+## 16. Restoration of Intelligent Authority Palette — V2 `/flex` Only (27 Dec 2026)
+
+Per explicit instruction, the Royal Blue × Crimson experiment (§15) was **fully reverted** to the previous approved Intelligent Authority palette. Modified: `flex/css/flex.css`, one colour literal in `flex/js/flex.js` (`rgba(36,71,168,.4)` → `rgba(53,99,233,.4)`). Root Normal Portfolio untouched; no commit, push, or deployment.
+
+- **Tokens restored exactly:** `--fx-white:#ffffff; --fx-navy:#14213d; --fx-cobalt:#3563e9; --fx-teal:#16877a; --fx-gold:#c5a66a; --fx-slate:#64748b; --fx-border:#e8ecf3` (plus Dec 26 aliases/tints/shadows). Verified zero remnants of `#2447A8/#C73550/#172554`, `royal/crimson` token names, or their RGBA forms in `flex/index.html`, `flex/css/flex.css`, `flex/js/flex.js`.
+- **Components restored:** Cobalt primary buttons/actives/tags/stepper, navy-outlined secondary buttons, teal live dots/timeline bullets/flow terminal/snapshot hover, **Champagne Gold LOR seal** (gold pill, navy text) + gold certificate rule, navy gateway interiors and barcode, cobalt-tint portrait arch with cobalt/teal orbs. All section backgrounds remain solid `#FFFFFF`; Journey Book warm ivory paper + 3D page-turn unchanged.
+- **Exactness note:** the Dec 27 button-specificity change was also reverted, restoring the Dec 26 appearance pixel-for-pixel (including navy button text on cobalt as seen in the Dec 26 screenshots). No visual improvements were layered on top.
+- **QA (executed locally, Chromium):** reran the §14 suite — **all checks passed, 0 failures**: exact token values; all section backgrounds pure white; gold/navy LOR seal computed colours; gateway open; book ivory + forward 3D turn + Ch.06 `YOU ARE HERE`; LOR lightbox open/Escape; mobile Dock; **0px horizontal overflow at 320/375/390/430/768/900/1024/1280/1440/1920**; 0 console/page errors; 0 failed local assets. Screenshots regenerated in `qa-artifacts/flex-colour-20261226/` and visually matched against the Dec 26 originals (hero, recognition, gateways, projects, book, mobile).
+
+**Restoration Status: `READY FOR VISUAL REVIEW` (local only — no commit, push, or deployment)**
+
+---
+
+## 17. V2 Promotion to Root + `/flex` Reserved for V3 (27 Dec 2026)
+
+Local migration only — **no commit, push, or deployment**. Cloudflare configuration untouched (Workers static assets from repo root serve `/` and subdirectories as before).
+
+- **Pre-migration backup (outside asset root):** `C:\Users\mohan\AppData\Local\Temp\opencode\portfolio-premigration-20261227-144533` — 116 files (complete pre-migration root portfolio, `/flex/` V2, all assets incl. private originals, QA artifacts, reports, `.gitignore`) with `MANIFEST-SHA256.txt`; root and flex `index.html` hashes verified identical to sources.
+- **Migrated to root (exact V2 source, Intelligent Authority palette):** `flex/index.html` → `index.html`, `flex/css/flex.css` → `css/flex.css`, `flex/js/flex.js` → `js/flex.js` (CSS/JS byte-identical copies, hash-verified). All V2 assets were already byte-identical at root `assets/` (portrait cutout/photo, LOR WebP, Experience Certificate PDF, resume PDF, 3 project reports — SHA-256 verified pairwise), so no asset content changed.
+- **Path updates (validated per reference, no blind replacement):** removed `<base href="/flex/">`; canonical and `og:url` → site root; `og:image` → `/assets/images/…`; `<title>` suffix “— Flex” removed. All other references were already root-relative (`css/flex.css`, `js/flex.js`, `assets/…`, `#fx-…` anchors, JS report paths) and resolve unchanged from `/`. No `/flex/` references remain in root HTML/CSS/JS. Visible copy preserved verbatim (incl. footer “Flex edition” line).
+- **Superseded root files removed after backup:** old Normal `style.css`, `script.js` (V2 uses `css/`+`js/`). Preserved intentionally: root `assets/` extras (V1 SVGs, resume HTML/DOCX, `.gitkeep`s), both MD reports, `qa-artifacts/` (all collections), `.gitignore`, and local-only `assets/Archivements/` originals (incl. FutoGen offer letter — never referenced by any page, verified by scan).
+- **`/flex/` emptied** only after root QA passed: removed `flex/index.html`, `flex/css/`, `flex/js/`, `flex/assets/`; left `flex/.gitkeep` reserving the clean V3 workspace. Locally `GET /flex/` no longer serves any portfolio (directory listing only; Cloudflare will 404 with no index).
+- **QA (executed locally, Chromium, `qa-artifacts/migration-20261227-1449/`): all checks passed, 0 failures** — exact Intelligent Authority tokens; all sections pure white; gold LOR seal; gateway open; book ivory + forward 3D turn + Ch.06 `YOU ARE HERE`; LOR lightbox open/Escape; mobile Dock; **0px horizontal overflow at 320/375/390/430/768/900/1024/1280/1440/1920**; 0 console/page errors; 0 failed local assets. Explicit probes: `/css/flex.css`, `/js/flex.js`, portrait, LOR WebP, certificate PDF, resume PDF, and all 3 project-report PDFs return HTTP 200 from root. Migrated-root hero screenshot visually identical to approved V2 (`qa-artifacts/flex-colour-20261226/colour-hero-1440.png`).
+
+**Migration Status: `READY FOR APPROVAL` (local only — awaiting explicit approval before GitHub push / production deployment)**

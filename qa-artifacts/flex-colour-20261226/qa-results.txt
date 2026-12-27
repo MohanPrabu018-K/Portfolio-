@@ -1,0 +1,25 @@
+PASS tokens exact palette {"white":"#ffffff","navy":"#14213d","cobalt":"#3563e9","teal":"#16877a","gold":"#c5a66a","slate":"#64748b","border":"#e8ecf3"}
+PASS all section bgs pure white []
+PASS body bg white
+PASS LOR seal gold bg rgb(197, 166, 106)
+PASS LOR seal navy text rgb(20, 33, 61)
+PASS gateway opens
+PASS book ivory retained (gradient paper) linear-gradient(270deg, rgb(255, 254, 250), rgb(253, 246, 23
+PASS book 3D fwd turn
+PASS book ch6 HERE
+PASS LOR lightbox opens
+PASS LOR lightbox closes
+PASS 0 console/page errors
+PASS 0 failed local assets
+PASS mobile dock visible navy
+PASS overflow 320 ov=0
+PASS overflow 375 ov=0
+PASS overflow 390 ov=0
+PASS overflow 430 ov=0
+PASS overflow 768 ov=0
+PASS overflow 900 ov=0
+PASS overflow 1024 ov=0
+PASS overflow 1280 ov=0
+PASS overflow 1440 ov=0
+PASS overflow 1920 ov=0
+TOTAL fails=0
