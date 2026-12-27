@@ -1,0 +1,37 @@
+PASS asset /css/flex.css status=200
+PASS asset /js/flex.js status=200
+PASS asset /assets/images/mohan-professional-cutout.webp status=200
+PASS asset /assets/images/mohan-professional-photo.png status=200
+PASS asset /assets/recognition/lor-she-software-solutions.webp status=200
+PASS asset /assets/recognition/experience-certificate-she-software-solutions.pdf status=200
+PASS asset /assets/resume/Mohan_Prabu_K_Resume.pdf status=200
+PASS asset /assets/reports/InternFlow-Project-Report.pdf status=200
+PASS asset /assets/reports/AgroSense-AI-Project-Report.pdf status=200
+PASS asset /assets/reports/FPP-Project-Report.pdf status=200
+PASS /flex/ old V2 gone (404) status=404
+PASS root title (no Flex suffix) Mohan Prabu K | Software Developer & Product Builder
+PASS root is V2 (fx hero) 
+PASS Intelligent Authority tokens live {"navy":"#14213d","cobalt":"#3563e9","teal":"#16877a","gold":"#c5a66a"}
+PASS FutoGen + R P Sarathy present 
+PASS book fwd 3D turn 
+PASS book bwd 3D turn 
+PASS book ch6 YOU ARE HERE 
+PASS LOR img loaded 1588 
+PASS LOR lightbox opens 
+PASS LOR Escape closes 
+PASS direct refresh reload ok 
+PASS 0 console/page errors 
+PASS 0 failed same-origin assets 
+PASS mobile dock visible 
+PASS mobile 0 page errors 
+PASS prod overflow 320 ov=0
+PASS prod overflow 375 ov=0
+PASS prod overflow 390 ov=0
+PASS prod overflow 430 ov=0
+PASS prod overflow 768 ov=0
+PASS prod overflow 900 ov=0
+PASS prod overflow 1024 ov=0
+PASS prod overflow 1280 ov=0
+PASS prod overflow 1440 ov=0
+PASS prod overflow 1920 ov=0
+TOTAL fails=0
